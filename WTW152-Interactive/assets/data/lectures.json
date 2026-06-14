@@ -1,0 +1,130 @@
+{
+  "lectures": [
+    {
+      "id": "L07",
+      "title": "Loops continued and Pseudocode to Python",
+      "topics": ["Nested for loops", "while loops", "Infinite loops", "Pseudocode to Python conversion"],
+      "formulas": [],
+      "description": "Covers nested loops (seat labels, multiplication tables) and while loops (user input until sentinel, guessing games). Also covers translating algorithmic pseudocode into working Python code with nested loops and if-statements."
+    },
+    {
+      "id": "L08",
+      "title": "Logic, lists, tuples",
+      "topics": ["Boolean logic (not, and, or)", "Lists vs tuples (mutability)", "Indexing and slicing", "zip() function"],
+      "formulas": [],
+      "description": "Introduces Boolean algebra with not/and/or operators. Compares lists (mutable) to tuples (immutable). Covers indexing, slicing with the colon operator, and combining sequences using zip()."
+    },
+    {
+      "id": "L09",
+      "title": "Functions (1)",
+      "topics": ["Defining functions with def", "Parameters and return values", "Docstrings", "Lambda expressions", "Brute-force reasoning"],
+      "formulas": ["n! = n \\times (n-1) \\times ... \\times 1", "\\binom{n}{k} = \\frac{n!}{k!(n-k)!}"],
+      "description": "Teaches how to write reusable functions with def, parameters, and return statements. Covers docstrings for documentation, lambda functions for simple expressions, and brute-force algorithms like is_prime()."
+    },
+    {
+      "id": "L10",
+      "title": "Recursion",
+      "topics": ["Recurrence relations", "Recursive functions", "Base case and recursive case", "Fibonacci sequence", "Iterative vs recursive comparison"],
+      "formulas": ["F_n = F_{n-1} + F_{n-2}", "F_0 = 0, F_1 = 1"],
+      "description": "Explores recursive functions where a function calls itself. Uses Fibonacci as the primary example. Compares recursive implementation (elegant but deep call stack) with iterative implementation (efficient)."
+    },
+    {
+      "id": "L11",
+      "title": "Linear difference equation (Part 1)",
+      "topics": ["Linear recurrence definition", "Initial value problems", "Arithmetic progression (a=1)", "Geometric progression (b=0)", "Equilibrium concept"],
+      "formulas": ["y_{n+1} = a y_n + b", "y_0 \\text{ given}", "\\text{Equilibrium: } y^* = \\frac{b}{1-a} \\text{ (if } a \\neq 1\\text{)}"],
+      "description": "Introduces linear first-order difference equations. Covers special cases (arithmetic when a=1, geometric when b=0), solving iteratively, and the concept of an equilibrium (constant) solution."
+    },
+    {
+      "id": "L12",
+      "title": "Linear difference equation (Part 2)",
+      "topics": ["Equilibrium and stability", "Stable when |a| < 1", "Unstable when |a| > 1", "Monotone vs oscillating behavior", "Real-world modelling"],
+      "formulas": ["y_{n+1} = a y_n + b", "\\text{Stable if } |a| < 1", "\\text{Oscillates if } a < 0"],
+      "description": "Analyses long-term behaviour of linear difference equations. Classifies equilibria as stable/attracting (|a|<1) or unstable/repelling (|a|>1). Distinguishes monotone (a>0) from oscillating (a<0) solutions. Includes real-world examples like savings accounts and rabbit populations."
+    },
+    {
+      "id": "L13",
+      "title": "Modules and plotting in Python",
+      "topics": ["Importing modules (import, from...import)", "NumPy arrays vs lists", "Matplotlib pyplot", "Plot customization"],
+      "formulas": [],
+      "description": "Teaches how to use Python modules: import math, from math import pi, import numpy as np, import matplotlib.pyplot as plt. Covers NumPy arrays for vectorized operations, linspace for generating sequences, and basic line plotting with labels and titles."
+    },
+    {
+      "id": "L14",
+      "title": "Scatter plot and application to difference equations",
+      "topics": ["Scatter plots", "Plotting difference equation solutions", "Visualizing recurrence data"],
+      "formulas": [],
+      "description": "Extends plotting skills to scatter plots. Applies plotting techniques to visualise solutions of difference equations as discrete points rather than continuous lines."
+    },
+    {
+      "id": "L15",
+      "title": "Logistic difference equation",
+      "topics": ["Logistic map", "Nonlinear population model", "Carrying capacity", "Constructing models from data"],
+      "formulas": ["y_{n+1} = r y_n (1 - y_n)", "0 \\leq r \\leq 4"],
+      "description": "Introduces the logistic difference equation — a nonlinear model for population growth with a carrying capacity. Covers constructing difference equation models from real data."
+    },
+    {
+      "id": "L16",
+      "title": "Model construction and growth factor",
+      "topics": ["Building models from data", "Growth factor definition", "Other difference equation types"],
+      "formulas": [],
+      "description": "Provides examples of constructing difference equation models from actual datasets. Defines growth factor and explores other variations of difference equations."
+    },
+    {
+      "id": "L17",
+      "title": "Curve fitting examples",
+      "topics": ["Curve fitting techniques", "Model selection", "Residuals and error"],
+      "formulas": [],
+      "description": "Practical examples of fitting curves to data. Covers choosing appropriate model types and evaluating fit quality."
+    },
+    {
+      "id": "L18",
+      "title": "Curve fitting / Linearizing data",
+      "topics": ["Linearization techniques", "Transforming variables", "Log-log and semi-log plots"],
+      "formulas": ["y = a e^{bx} \\rightarrow \\ln y = \\ln a + bx", "y = a x^b \\rightarrow \\log y = \\log a + b \\log x"],
+      "description": "Teaches methods to transform nonlinear relationships into linear ones through variable transformations, enabling linear regression on exponential and power-law data."
+    },
+    {
+      "id": "L19",
+      "title": "Curve fitting practice",
+      "topics": ["Hands-on curve fitting", "Model comparison", "Interpretation of results"],
+      "formulas": [],
+      "description": "Practice session with multiple curve fitting problems. Apply linearization and fitting techniques to various datasets."
+    },
+    {
+      "id": "L20",
+      "title": "Notes on spreadsheet",
+      "topics": ["Spreadsheet modelling", "Data analysis in Excel", "Charts and trendlines"],
+      "formulas": [],
+      "description": "Notes on using spreadsheets (like Excel) for mathematical modelling, data analysis, and visualization."
+    },
+    {
+      "id": "L21",
+      "title": "Linear programming (Part 1)",
+      "topics": ["LP formulation", "Objective function", "Constraints", "Feasible region", "Graphical solution"],
+      "formulas": ["\\text{Maximize } Z = c_1 x_1 + c_2 x_2", "\\text{Subject to } a_{11}x_1 + a_{12}x_2 \\leq b_1"],
+      "description": "Introduction to linear programming: defining decision variables, objective functions, and constraints. Solving 2-variable problems graphically by identifying the feasible region and optimal corner point."
+    },
+    {
+      "id": "L22",
+      "title": "Linear programming (Part 2)",
+      "topics": ["Advanced LP techniques", "Sensitivity analysis", "Multiple constraints"],
+      "formulas": [],
+      "description": "Further LP techniques including handling multiple constraints, sensitivity analysis, and interpreting dual values."
+    },
+    {
+      "id": "L23",
+      "title": "Linear programming (Part 3) including optimal transport",
+      "topics": ["Transportation problem", "Optimal shipping", "Network flow models"],
+      "formulas": [],
+      "description": "Extends LP to transportation and network flow problems. Minimizing shipping costs across multiple sources and destinations."
+    },
+    {
+      "id": "L24",
+      "title": "Systems of difference equations",
+      "topics": ["Coupled difference equations", "Predator-prey models", "Phase plane analysis", "Interacting populations"],
+      "formulas": ["x_{n+1} = a x_n - b x_n y_n", "y_{n+1} = c y_n + d x_n y_n"],
+      "description": "Introduces systems of multiple interacting difference equations. Focuses on predator-prey (Lotka-Volterra) models and phase plane visualization of population dynamics."
+    }
+  ]
+}

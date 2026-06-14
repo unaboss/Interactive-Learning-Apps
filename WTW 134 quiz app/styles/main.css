@@ -1,0 +1,80 @@
+/* v3.2 – Larger cards, source links, difficulty badges, gold accents */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; color: #222; padding: 20px; }
+.container { max-width: 1200px; margin: 0 auto; }
+header { text-align: center; margin-bottom: 20px; }
+header h1 { color: #b8860b; }
+header p { color: #666; margin: 5px 0 0 0; }
+
+/* Buttons */
+button { background: #222; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 1em; cursor: pointer; transition: 0.2s; margin: 4px; }
+button:hover { background: #b8860b; transform: scale(1.02); }
+button.gold { background: #b8860b; color: #222; }
+
+/* Navigation */
+#main-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0; }
+
+/* Action bar */
+#action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 15px; }
+.back-btn { background: #444; }
+.shuffle-btn { background: #b8860b; color: #222; }
+.quiz-progress { font-weight: bold; font-size: 1.1em; margin-left: auto; padding: 5px 10px; background: #eee; border-radius: 20px; }
+
+/* Progress bars */
+#progress-bars { background: #e0e0e0; padding: 15px; border-radius: 12px; margin-bottom: 20px; }
+.theme-progress { margin: 8px 0; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.theme-label { min-width: 90px; font-weight: bold; color: #b8860b; }
+.bar-bg { flex: 1; min-width: 100px; height: 14px; background: #ccc; border-radius: 7px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 7px; transition: width 0.3s; }
+.theme-stats { display: flex; gap: 5px; font-size: 0.9em; }
+.stat-known { color: #2e7d32; }
+.stat-unknown { color: #c62828; }
+.stat-total { color: #333; }
+.stat-pct { font-weight: bold; }
+
+/* Cards - LARGER with more padding */
+.quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 25px; margin-top: 20px; }
+.card { perspective: 1000px; min-height: 380px; cursor: pointer; }
+.card-inner { position: relative; width: 100%; min-height: 380px; transition: transform 0.6s; transform-style: preserve-3d; }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back { position: absolute; width: 100%; min-height: 380px; backface-visibility: hidden; border-radius: 16px; padding: 32px 28px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,0.12); text-align: center; overflow-y: auto; font-size: 1.05em; line-height: 1.6; }
+.card-front { background: white; border: 2px solid #b8860b; color: #222; }
+.card-back { background: #b8860b; color: white; transform: rotateY(180deg); }
+.card-back strong { display: block; margin-bottom: 8px; font-size: 1.2em; }
+.card-known { border-left: 5px solid #2e7d32; }
+.card-unknown { border-left: 5px solid #c62828; }
+.card-num { position: absolute; top: 10px; right: 15px; font-size: 0.8em; color: #888; }
+
+/* Source link styling */
+.card-source { font-size: 0.82em; color: #b8860b; margin-top: 12px; font-style: italic; border-top: 1px dashed #e0c890; padding-top: 8px; width: 100%; }
+
+/* Difficulty badge */
+.difficulty-badge { display: inline-block; background: #2e7d32; color: white; font-size: 0.78em; padding: 3px 10px; border-radius: 12px; margin-bottom: 6px; font-weight: bold; }
+
+/* Card action buttons */
+.card-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+.known-btn, .unknown-btn { background: #444; padding: 8px 16px; border-radius: 20px; font-size: 0.9em; }
+.known-btn { background: #2e7d32; }
+.unknown-btn { background: #c62828; }
+.graph-btn { background: #b8860b; padding: 5px 12px; border-radius: 15px; font-size: 0.8em; }
+
+/* Unit buttons */
+.unit-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; justify-content: center; }
+.unit-btn { background: #444; color: white; padding: 10px 20px; border-radius: 25px; font-size: 1em; border: 1px solid #b8860b; }
+.unit-btn:hover { background: #b8860b; }
+
+/* Formula sheets */
+.formula-section { background: #fff8e7; border-left: 5px solid #b8860b; padding: 15px; margin: 15px 0; border-radius: 8px; font-size: 1.05em; }
+.formula-section h3 { color: #b8860b; cursor: pointer; }
+.formula-content { display: none; padding: 10px 0; }
+.formula-content.show { display: block; }
+.formula-content ul { padding-left: 25px; }
+.formula-content li { margin-bottom: 8px; line-height: 1.7; }
+.hint { font-weight: normal; font-size: 0.85em; color: #999; }
+
+/* Responsive */
+@media (max-width: 600px) { 
+    .quiz-grid { grid-template-columns: 1fr; }
+    .card, .card-inner, .card-front, .card-back { min-height: 340px; }
+    button { padding: 10px 15px; font-size: 0.9em; }
+}

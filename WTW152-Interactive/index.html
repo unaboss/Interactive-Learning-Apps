@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WTW 152 — Interactive Explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="header-gold-line"></div>
+      <h1 class="app-title">WTW 152 <span class="gold">Interactive Explorer</span></h1>
+      <p class="app-subtitle">Learn by Doing — Mathematics &amp; Python</p>
+    </header>
+
+    <main class="home-main">
+      <div class="card-container">
+        <!-- Math Lab Card -->
+        <div class="home-card card-math" onclick="goToPage('math-lab')">
+          <div class="card-icon">📐</div>
+          <h2 class="card-title">Math Lab</h2>
+          <p class="card-desc">Visualise difference equations, logistic maps, curve fitting, linear programming and more.</p>
+          <div class="card-badge gold-badge">Interactive Graphs</div>
+        </div>
+
+        <!-- Coding Lab Card -->
+        <div class="home-card card-coding" onclick="goToPage('coding-lab')">
+          <div class="card-icon">💻</div>
+          <h2 class="card-title">Coding Lab</h2>
+          <p class="card-desc">Write and test Python code. Fill-in-the-blank exercises that match each lecture.</p>
+          <div class="card-badge gold-badge">Live Code Editor</div>
+        </div>
+      </div>
+
+      <div class="quick-links">
+        <h3 class="gold">Quick Access</h3>
+        <div class="lecture-chips">
+          <span class="chip" onclick="goToPage('math-lab')">L7</span>
+          <span class="chip" onclick="goToPage('math-lab')">L8</span>
+          <span class="chip" onclick="goToPage('math-lab')">L9</span>
+          <span class="chip" onclick="goToPage('math-lab')">L10</span>
+          <span class="chip" onclick="goToPage('math-lab')">L11</span>
+          <span class="chip" onclick="goToPage('math-lab')">L12</span>
+          <span class="chip" onclick="goToPage('math-lab')">L13</span>
+          <span class="chip" onclick="goToPage('math-lab')">L14</span>
+          <span class="chip" onclick="goToPage('math-lab')">L15</span>
+          <span class="chip" onclick="goToPage('math-lab')">L16</span>
+          <span class="chip" onclick="goToPage('math-lab')">L17</span>
+          <span class="chip" onclick="goToPage('math-lab')">L18</span>
+          <span class="chip" onclick="goToPage('math-lab')">L19</span>
+          <span class="chip" onclick="goToPage('math-lab')">L20</span>
+          <span class="chip" onclick="goToPage('math-lab')">L21</span>
+          <span class="chip" onclick="goToPage('math-lab')">L22</span>
+          <span class="chip" onclick="goToPage('math-lab')">L23</span>
+          <span class="chip" onclick="goToPage('math-lab')">L24</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>WTW 152 — University of Pretoria &bull; Interactive Learning Tool</p>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WTW 134 – Quiz App</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <!-- MathJax (better tolerance for plain text math) -->
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTypes: 'script',
+    processHtmlClass: 'mathjax-process'
+  },
+  startup: {
+    ready: () => {
+      MathJax.startup.defaultReady();
+      // Render math in dynamically loaded content
+      const observer = new MutationObserver(() => {
+        MathJax.typesetPromise();
+      });
+      observer.observe(document.getElementById('main-content'), { childList: true, subtree: true });
+    }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+
+    <!-- Function Plot -->
+    <script src="https://cdn.jsdelivr.net/npm/function-plot@1.24.1/dist/function-plot.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📘 WTW 134 – Quiz App</h1>
+        <p style="margin: 5px 0 0 0; color: #666;">Click a theme, flip cards, mark known/unknown, and track your progress!</p>
+    </header>
+
+    <!-- Progress bars section -->
+    <div id="progress-bars"></div>
+
+    <!-- Action bar (back, shuffle, progress indicator) -->
+    <div id="action-bar"></div>
+
+    <!-- Home Navigation -->
+    <div id="main-nav">
+        <button class="theme-btn gold" id="random-test-btn">🎲 Random Mix Test</button>
+        <button class="theme-btn" data-theme="theme1">📐 Theme 1 – Functions & Change</button>
+        <button class="theme-btn" data-theme="theme2">📈 Theme 2 – Differentiation</button>
+        <button class="theme-btn" data-theme="theme3">🔢 Theme 3 – Exp, Log, Trig</button>
+        <button class="theme-btn" data-theme="theme4">🔍 Theme 4 – Using Derivatives</button>
+        <button class="theme-btn" data-theme="theme5">∫ Theme 5 – Integration</button>
+        <button class="theme-btn" data-theme="theme6">📊 Theme 6 – Definite Integral</button>
+        <button class="theme-btn" data-theme="theme7">💰 Theme 7 – Economics</button>
+        <button class="theme-btn" data-theme="linAlg">🧮 Linear Algebra</button>
+        <button class="theme-btn" style="background:#c62828;" onclick="resetAllProgress()">🔄 Reset Progress</button>
+    </div>
+
+    <!-- Graph container (shown via showGraph) -->
+    <div id="graph-container" style="display:none; margin: 20px 0; padding: 15px; background: white; border: 2px solid #b8860b; border-radius: 12px;">
+        <h3 style="color:#b8860b;">📈 Interactive Graph</h3>
+        <button onclick="closeGraph()" style="background:#ea4335; float:right;">✕ Close Graph</button>
+        <div id="function-plot" style="width:100%; height:400px;"></div>
+    </div>
+
+    <!-- Main content area -->
+    <div id="main-content"></div>
+
+    <footer style="text-align:center; margin-top:40px; padding:20px; color:#888; border-top:1px solid #ddd;">
+        <p>WTW 134 Quiz App – v3.0 with progress tracking, shuffling, and KaTeX math rendering</p>
+    </footer>
+</div>
+
+<script src="scripts/questions.js"></script>
+<script src="scripts/formula-sheet.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

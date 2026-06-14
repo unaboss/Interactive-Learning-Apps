@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STK110 – Quarter 1 Math Families</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #1a1a2e; }
+    h1 { text-align: center; color: #1a1a2e; padding: 20px 0 10px; font-size: 2.2em; }
+    h1 span { color: #2d6a4f; }
+    .subtitle { text-align: center; color: #555; margin-bottom: 25px; font-size: 1.1em; }
+    .back-link { text-align: center; margin: 10px 0; }
+    .back-link a { color: #1a1a2e; text-decoration: none; font-weight: bold; font-size: 1.05em; }
+    .back-link a:hover { color: #d4af37; }
+    
+    .nav-container { background: #1a1a2e; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .nav { max-width: 1200px; margin: 0 auto; padding: 10px 15px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .nav a { color: white; text-decoration: none; padding: 6px 14px; border-radius: 20px; font-size: 0.85em; background: #3a3a5e; transition: 0.2s; white-space: nowrap; }
+    .nav a:hover { background: #2d6a4f; color: white; transform: scale(1.05); }
+    
+    .container { max-width: 1000px; margin: 0 auto; padding: 15px; }
+    
+    .family { background: white; border-radius: 12px; padding: 25px; margin: 20px 0; box-shadow: 0 3px 10px rgba(0,0,0,0.08); border-top: 5px solid #2d6a4f; }
+    .family h2 { color: #1a1a2e; font-size: 1.5em; margin-bottom: 5px; display: flex; align-items: center; gap: 10px; }
+    .family .meta { color: #666; font-size: 0.95em; margin-bottom: 12px; }
+    .formula-box { background: #eef3fc; border-left: 5px solid #2d6a4f; padding: 15px 20px; margin: 12px 0; border-radius: 0 8px 8px 0; font-size: 1.05em; line-height: 2; }
+    .formula-box strong { color: #1a1a2e; }
+    .example { background: #f7f8fc; padding: 12px 15px; border-radius: 8px; margin: 8px 0; border-left: 4px solid #2d6a4f; }
+    .example strong { color: #2d6a4f; }
+    
+    footer { text-align: center; padding: 20px; color: #777; font-size: 0.9em; }
+    
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5em; }
+      .family { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="back-link"><a href="index.html">⬅ Back to Quarters</a></div>
+<h1>🧮 Quarter 1 — <span>Math</span> Formula Families</h1>
+<p class="subtitle">Differentiation • Integration • Matrices • Linear Programming • Optimisation</p>
+
+<div class="nav-container">
+  <div class="nav">
+    <a href="#fm1">Linear & Inequalities</a>
+    <a href="#fm2">Quadratics, Abs, Piecewise</a>
+    <a href="#fm3">Limits & Continuity</a>
+    <a href="#fm4">Differentiation Rules</a>
+    <a href="#fm5">Optimisation & Marginal</a>
+    <a href="#fm6">Partial Differentiation</a>
+    <a href="#fm7">Integration</a>
+    <a href="#fm8">Matrices</a>
+    <a href="#fm9">Linear Programming</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- FAMILY 1 -->
+<div id="fm1" class="family">
+  <h2>📐 Family 1 — Linear Functions & Inequalities</h2>
+  <p class="meta">Equations of lines, solving for intersection (equilibrium), graphing linear inequalities.</p>
+  <div class="formula-box">
+    <strong>Key formulas:</strong><br>
+    Slope: $\displaystyle m = \frac{y_2 - y_1}{x_2 - x_1}$<br>
+    Point-slope form: $y - y_1 = m(x - x_1)$<br>
+    Slope-intercept: $y = mx + b$<br>
+    Intersection: Set equations equal, solve for $x$, substitute back.<br>
+    Inequality rule: Multiplying/dividing by a negative flips the inequality sign.
+  </div>
+  <div class="example">
+    <strong>When to use:</strong> Finding the equation of a demand or supply curve from two points, finding market equilibrium (intersection), graphing constraints in linear programming.
+  </div>
+  <div class="example">
+    <strong>Example type:</strong> Given demand $p = 100 - 2q$ and supply $p = 20 + 3q$, find equilibrium quantity and price.
+    <br>Set $100 - 2q = 20 + 3q$ → $80 = 5q$ → $q = 16$, $p = 100 - 2(16) = 68$.
+  </div>
+</div>
+
+<!-- FAMILY 2 -->
+<div id="fm2" class="family">
+  <h2>🔲 Family 2 — Quadratics, Absolute Value & Piecewise Functions</h2>
+  <p class="meta">Solving quadratic equations, sketching parabolas, absolute value equations/inequalities.</p>
+  <div class="formula-box">
+    <strong>Key formulas:</strong><br>
+    Quadratic formula: $\displaystyle x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2c}$ (for $a + bx + cx^2 = 0$)<br>
+    Discriminant: $\Delta = b^2 - 4ac$<br>
+    Turning point: $x = \frac{-b}{2c}$, then substitute to find $y$<br>
+    Absolute value: $|ax + b| = c \;\Rightarrow\; ax + b = \pm c$<br>
+    Piecewise: Use the appropriate sub-function for the given $x$-interval.
+  </div>
+  <div class="example">
+    <strong>When to use:</strong> Finding roots of a quadratic, sketching profit/revenue functions, handling absolute value in cost/demand functions.
+  </div>
+  <div class="example">
+    <strong>Example type:</strong> Evaluate $f(x) = \begin{cases} 2x + 1, & x < 0 \\ x^2, & x \ge 0 \end{cases}$ at $x = -2$ and $x = 3$.
+  </div>
+</div>
+
+<!-- FAMILY 3 -->
+<div id="fm3" class="family">
+  <h2>🎯 Family 3 — Limits & Continuity</h2>
+  <p class="meta">Evaluating limits, checking continuity at a point.</p>
+  <div class="formula-box">
+    <strong>Key concepts:</strong><br>
+    $\displaystyle \lim_{x\to a} f(x) = L$ if both left and right limits equal $L$.<br>
+    Techniques: direct substitution, factor & cancel, rationalise.<br>
+    Continuity test: (1) $f(a)$ defined, (2) $\lim_{x\to a} f(x)$ exists, (3) $\lim_{x\to a} f(x) = f(a)$.
+  </div>
+  <div class="example">
+    <strong>When to use:</strong> Checking if a function is continuous at a point (often piecewise functions or rational functions with a hole).
+  </div>
+  <div class="example">
+    <strong>Example type:</strong> For $f(x) = \frac{x-4}{x^2-16}$ at $x=4$: simplify to $\frac{1}{x+4}$, so $\lim_{x\to4} f(x) = \frac{1}{8}$. If $f(4) = \frac{1}{12}$, then limit exists but $f$ is not continuous.
+  </div>
+</div>
+
+<!-- FAMILY 4 -->
+<div id="fm4" class="family">
+  <h2>📏 Family 4 — Differentiation Rules</h2>
+  <p class="meta">Finding derivatives of any function using standard rules.</p>
+  <div class="formula-box">
+    <strong>Key formulas:</strong><br>
+    Power rule: $\frac{d}{dx}[x^n] = nx^{n-1}$<br>
+    Product rule: $(fg)' = f'g + fg'$<br>
+    Quotient rule: $\displaystyle \left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$<br>
+    Chain rule: $\frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)$<br>
+    Special: $\frac{d}{dx}[e^x] = e^x$, $\frac{d}{dx}[\ln x] = \frac{1}{x}$, $\frac{d}{dx}[a^x] = a^x \ln a$
+  </div>
+  <div class="example">
+    <strong>When to use:</strong> Finding marginal functions, rates of change, or as a step before optimisation.
+  </div>
+  <div class="example">
+    <strong>Example type:</strong> Differentiate $y = \frac{4x^2}{\sqrt{x^2-3}} + 2\ln(x^2-3)$ using quotient and chain rules.
+  </div>
+</div>
+
+<!-- FAMILY 5 -->
+<div id="fm5" class="family">
+  <h2>📈 Family 5 — Optimisation & Marginal Analysis</h2>
+  <p class="meta">Finding max/min profit, revenue, cost; marginal cost/revenue.</p>
+  <div class="formula-box">
+    <strong>Key formulas:</strong><br>
+    Profit max: $MR = MC$ or $\pi'(q) = 0$<br>
+    Second derivative test: $f''(c) > 0$ → min, $f''(c) < 0$ → max<br>
+    Marginal cost: $MC = C'(q)$ — cost of producing one more unit<br>
+    Marginal revenue: $MR = R'(q)$ — additional revenue from one more unit
+  </div>
+  <div class="example">
+    <strong>When to use:</strong> Any question asking for "maximum profit", "optimal output", "cost of the next unit".
+  </div>
+  <div class="example">
+    <strong>Example type:</strong> Fixed cost R800, variable R40 per plate, sells $300 - 2x$ plates at $x$ rand per plate. Write profit function, differentiate, find max.
+  </div>
+</div>
+
+<!-- FAMILY 6 -->
+<div id="fm6" class="family">
+  <h2>🔀 Family 6 — Partial Differentiation</h2>
+  <p class="meta">Functions of two variables — treat one variable as constant and differentiate.</p>
+  <div class="formula-box">
+    <strong>Key formulas:</strong><br>
+    $f_x = \frac{\partial f}{\partial x}$ — treat $y$ as constant<br>
+    $f_y = \frac{\partial f}{\partial y}$ — treat $x$ as constant<br>
+    Second partials: $f_{xx}, f_{yy}, f_{xy}, f_{yx}$ (usually $f_{xy} = f_{yx}$)
+  </div>
+  <div class="example">
+    <strong>When to use:</strong> Multivariable profit/cost functions where two variables affect the outcome.
+  </div>
+  <div class="example">
+    <strong>Example type:</strong> Profit $P(x,y) = 88x - 10x^2 + 76y - 4y^2 - 8xy$. Find $P_x$ and $P_y$, then interpret at given values.
+  </div>
+</div>
+
+<!-- FAMILY 7 -->
+<div id="fm7" class="family">
+  <h2>∫ Family 7 — Integration</h2>
+  <p class="meta">Finding total from marginal, consumer/producer surplus, area under curves.</p>
+  <div class="formula-box">
+    <strong>Key formulas:</strong><br>
+    Indefinite: $\displaystyle \int x^n \, dx = \frac{x^{n+1}}{n+1} + C$<br>
+    Definite: $\displaystyle \int_a^b f(x) \, dx = F(b) - F(a)$<br>
+    Substitution: $\displaystyle \int f(g(x)) \, g'(x) \, dx = \int f(u) \, du$<br>
+    Consumer surplus: $\displaystyle \int_{p_e}^{p_{\text{max}}} D(p) \, dp$<br>
+    Producer surplus: $\displaystyle \int_{p_{\text{min}}}^{p_e} S(p) \, dp$
+  </div>
+  <div class="example">
+    <strong>When to use:</strong> Finding total cost from marginal cost, total income from marginal income, surplus calculations.
+  </div>
+  <div class="example">
+    <strong>Example type:</strong> Supply $S(p) = 4p-1$, demand $D(p) = 4-p^2$, equilibrium $p=1$. Find producer surplus.
+  </div>
+</div>
+
+<!-- FAMILY 8 -->
+<div id="fm8" class="family">
+  <h2>🔢 Family 8 — Matrices</h2>
+  <p class="meta">Matrix operations, determinant, Cramer's rule, inverse, solving systems.</p>
+  <div class="formula-box">
+    <strong>Key formulas:</strong><br>
+    Determinant (2×2): $\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$<br>
+    Cramer's rule: $\displaystyle x_i = \frac{\det(A_i)}{\det(A)}$<br>
+    Inverse: $A^{-1} = \frac{1}{\det(A)} \cdot \text{adj}(A)$<br>
+    For system $AX = B$: $X = A^{-1}B$<br>
+    Excel functions: MDETERM, MINVERSE, MMULT
+  </div>
+  <div class="example">
+    <strong>When to use:</strong> Solving systems of 2 or 3 equations, finding input requirements or totals from production data.
+  </div>
+  <div class="example">
+    <strong>Example type:</strong> Solve $\begin{cases} 2x - 3y + z = -2 \\ x + 2y - z = 6 \\ 3x - y + 2z = 5 \end{cases}$ using Cramer's rule or given $A^{-1}$.
+  </div>
+</div>
+
+<!-- FAMILY 9 -->
+<div id="fm9" class="family">
+  <h2>📐 Family 9 — Linear Programming</h2>
+  <p class="meta">Optimising objective under linear constraints — graphical method.</p>
+  <div class="formula-box">
+    <strong>Key steps:</strong><br>
+    1. Write constraints as inequalities<br>
+    2. Graph each constraint; shade feasible region<br>
+    3. Identify corner (extreme) points<br>
+    4. Evaluate objective at each corner point<br>
+    5. Choose the best (max or min)
+  </div>
+  <div class="example">
+    <strong>When to use:</strong> Minimising cost or maximising profit given limited resources (time, materials, labour).
+  </div>
+  <div class="example">
+    <strong>Example type:</strong> Minimise $3x + y$ subject to $x + y \ge 3$, $2x + 4y \le 8$, $x \ge 0$, $y \le 0.5$. Graph and find corner points.
+  </div>
+</div>
+
+<footer>
+  <p>STK110 Quarter 1 — Math Formula Families &bull; University of Pretoria &bull; Built with KaTeX</p>
+</footer>
+
+</div>
+</body>
+</html>

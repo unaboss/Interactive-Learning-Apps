@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STK110 Stats Notes – Quarter 2</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #1a1a2e; }
+    h1 { text-align: center; color: #1a1a2e; padding: 25px 0 5px; }
+    h1 span { color: #d4af37; }
+    .subtitle { text-align: center; color: #555; margin-bottom: 20px; }
+    .nav-container { background: #1a1a2e; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .nav { max-width: 1000px; margin: 0 auto; padding: 10px 15px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .nav a { color: white; text-decoration: none; padding: 6px 14px; border-radius: 20px; font-size: 0.85em; background: #3a3a5e; transition: 0.2s; }
+    .nav a:hover { background: #d4af37; color: #1a1a2e; }
+    .container { max-width: 900px; margin: 0 auto; padding: 15px; }
+    .chapter { background: white; border-radius: 12px; padding: 25px; margin: 20px 0; box-shadow: 0 3px 10px rgba(0,0,0,0.08); border-top: 5px solid #1a1a2e; }
+    .chapter h2 { color: #1a1a2e; font-size: 1.4em; margin-bottom: 15px; }
+    .section { margin: 15px 0; padding-left: 10px; border-left: 3px solid #d4af37; }
+    .section h3 { color: #3a3a5e; margin-bottom: 8px; }
+    .formula-box { background: #eef3fc; border-left: 5px solid #d4af37; padding: 12px 18px; margin: 10px 0; border-radius: 0 8px 8px 8px; line-height: 2; overflow-x: auto; }
+    .example { background: #f7f8fc; padding: 12px 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #2d6a4f; }
+    .example strong { color: #2d6a4f; }
+    .example .solution { color: #555; margin-top: 5px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    th { background: #1a1a2e; color: #d4af37; padding: 8px 12px; text-align: left; }
+    td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+    tr:nth-child(even) { background: #f7f8fc; }
+    .back-link { display: block; text-align: center; margin: 20px 0; }
+    .back-link a { background: #1a1a2e; color: white; padding: 10px 25px; border-radius: 8px; text-decoration: none; }
+    .back-link a:hover { background: #d4af37; color: #1a1a2e; }
+    footer { text-align: center; padding: 20px; color: #777; font-size: 0.9em; }
+    ul, ol { padding-left: 25px; margin: 8px 0; }
+    li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+
+<h1>📊 STK110 <span>Stats Notes</span></h1>
+<p class="subtitle">Quarter 2 — Chapters 1 to 6</p>
+
+<div class="nav-container">
+  <div class="nav">
+    <a href="index.html">🏠 Formula Families</a>
+    <a href="math-notes.html">📐 Math Notes</a>
+    <a href="#ch1">Ch 1 — Data & Sampling</a>
+    <a href="#ch2">Ch 2 — Tabular & Graphical</a>
+    <a href="#ch3">Ch 3 — Numerical Methods</a>
+    <a href="#ch4">Ch 4 — Probability</a>
+    <a href="#ch5">Ch 5 — Discrete Distributions</a>
+    <a href="#ch6">Ch 6 — Continuous Distributions</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ========== CHAPTER 1 ========== -->
+<div id="ch1" class="chapter">
+  <h2>Chapter 1 — Data, Statistics & Sampling</h2>
+
+  <div class="section">
+    <h3>1.1 Data Types</h3>
+    <table>
+      <tr><th>Type</th><th>Subtype</th><th>Examples</th></tr>
+      <tr><td rowspan="2"><strong>Numerical</strong></td><td>Discrete (countable)</td><td>Number of children, cars</td></tr>
+      <tr><td>Continuous (measurable)</td><td>Height, time, weight</td></tr>
+      <tr><td rowspan="2"><strong>Categorical</strong></td><td>Nominal (no order)</td><td>Colour, city, gender</td></tr>
+      <tr><td>Ordinal (ordered)</td><td>T-shirt size, grade level</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h3>1.2 Measurement Scales</h3>
+    <div class="formula-box">
+      <strong>Nominal:</strong> labels only &emsp; <strong>Ordinal:</strong> ordered but no fixed interval<br>
+      <strong>Interval:</strong> equal intervals, no true zero &emsp; <strong>Ratio:</strong> equal intervals, true zero
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>1.3 Sampling Methods</h3>
+    <table>
+      <tr><th>Method</th><th>Description</th></tr>
+      <tr><td>Simple random</td><td>Every member has equal chance</td></tr>
+      <tr><td>Systematic</td><td>Select every $k$-th element</td></tr>
+      <tr><td>Stratified</td><td>Divide into groups (strata), sample each</td></tr>
+      <tr><td>Cluster</td><td>Divide into clusters, sample entire clusters</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ========== CHAPTER 2 ========== -->
+<div id="ch2" class="chapter">
+  <h2>Chapter 2 — Summarising Data (Tabular & Graphical)</h2>
+
+  <div class="section">
+    <h3>2.1 Frequency Distributions</h3>
+    <div class="formula-box">
+      <strong>Class width:</strong> $\displaystyle \frac{\text{Max} - \text{Min}}{\text{Number of classes}}$<br>
+      <strong>Midpoint:</strong> $\displaystyle \frac{\text{Lower} + \text{Upper}}{2}$
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>2.2 Graphs</h3>
+    <table>
+      <tr><th>Graph</th><th>Use for</th></tr>
+      <tr><td>Bar chart</td><td>Categorical data (frequencies)</td></tr>
+      <tr><td>Pie chart</td><td>Categorical data (parts of whole)</td></tr>
+      <tr><td>Histogram</td><td>Numerical data (distribution shape)</td></tr>
+      <tr><td>Stem-and-leaf</td><td>Small datasets (shows actual values)</td></tr>
+      <tr><td>Ogive</td><td>Cumulative frequencies (percentiles)</td></tr>
+      <tr><td>Scatter diagram</td><td>Two numerical variables (relationship)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ========== CHAPTER 3 ========== -->
+<div id="ch3" class="chapter">
+  <h2>Chapter 3 — Summarising Data (Numerical Methods)</h2>
+
+  <div class="section">
+    <h3>3.1 Measures of Central Location</h3>
+    <div class="formula-box">
+      <strong>Mean:</strong> $\displaystyle \bar{x} = \frac{\sum x_i}{n}$ &emsp; <strong>Weighted mean:</strong> $\displaystyle \bar{x}_w = \frac{\sum w_i x_i}{\sum w_i}$<br>
+      <strong>Grouped mean:</strong> $\displaystyle \bar{x} = \frac{\sum f_i M_i}{n}$<br>
+      <strong>Median:</strong> middle value when ordered &emsp; <strong>Mode:</strong> most frequent value
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>3.2 Percentiles & Quartiles</h3>
+    <div class="formula-box">
+      <strong>Position:</strong> $\displaystyle i = \frac{p}{100}(n+1)$<br>
+      $Q_1 = P_{25}$, $Q_2 = P_{50}$ (median), $Q_3 = P_{75}$
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>3.3 Measures of Variability</h3>
+    <div class="formula-box">
+      <strong>Range:</strong> $\text{Max} - \text{Min}$<br>
+      <strong>IQR:</strong> $Q_3 - Q_1$<br>
+      <strong>Variance:</strong> $\displaystyle s^2 = \frac{\sum (x_i - \bar{x})^2}{n-1}$<br>
+      <strong>Std dev:</strong> $s = \sqrt{s^2}$<br>
+      <strong>CV:</strong> $\displaystyle CV = \frac{s}{\bar{x}} \times 100\%$
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>3.4 z-Scores & Empirical Rule</h3>
+    <div class="formula-box">
+      $\displaystyle z = \frac{x - \bar{x}}{s}$<br>
+      $|z| > 3$ → potential outlier (bell-shaped)<br><br>
+      <strong>Empirical Rule:</strong><br>
+      $\approx 68\%$ within $\mu \pm 1\sigma$<br>
+      $\approx 95\%$ within $\mu \pm 2\sigma$<br>
+      $\approx 99.7\%$ within $\mu \pm 3\sigma$
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>3.5 Outlier Detection (IQR Method)</h3>
+    <div class="formula-box">
+      Lower limit: $Q_1 - 1.5 \times IQR$<br>
+      Upper limit: $Q_3 + 1.5 \times IQR$
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>3.6 Covariance & Correlation</h3>
+    <div class="formula-box">
+      $\displaystyle s_{xy} = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{n-1}$<br>
+      $\displaystyle r_{xy} = \frac{s_{xy}}{s_x s_y}$ &emsp; Range: $-1 \le r \le 1$
+    </div>
+  </div>
+</div>
+
+<!-- ========== CHAPTER 4 ========== -->
+<div id="ch4" class="chapter">
+  <h2>Chapter 4 — Introduction to Probability</h2>
+
+  <div class="section">
+    <h3>4.1 Counting Rules</h3>
+    <div class="formula-box">
+      <strong>Factorial:</strong> $n! = n \times (n-1) \times \cdots \times 1$<br>
+      <strong>Permutations (order matters):</strong> $\displaystyle P(N, n) = \frac{N!}{(N-n)!}$<br>
+      <strong>Combinations (order doesn't):</strong> $\displaystyle C(N, n) = \frac{N!}{n!\,(N-n)!}$
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>4.2 Basic Probability Rules</h3>
+    <div class="formula-box">
+      $P(A) = \dfrac{\text{favourable}}{\text{total}}$ &emsp; $P(A') = 1 - P(A)$<br>
+      $P(A \cup B) = P(A) + P(B) - P(A \cap B)$<br>
+      $P(A|B) = \dfrac{P(A \cap B)}{P(B)}$
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>4.3 Independence & Mutual Exclusivity</h3>
+    <div class="formula-box">
+      <strong>Mutually exclusive:</strong> $P(A \cap B) = 0$<br>
+      <strong>Independent:</strong> $P(A \cap B) = P(A)P(B)$ &emsp; or &emsp; $P(A|B) = P(A)$
+    </div>
+  </div>
+</div>
+
+<!-- ========== CHAPTER 5 ========== -->
+<div id="ch5" class="chapter">
+  <h2>Chapter 5 — Discrete Probability Distributions</h2>
+
+  <div class="section">
+    <h3>5.1 Expected Value & Variance</h3>
+    <div class="formula-box">
+      $\mu = E(X) = \sum x \cdot f(x)$<br>
+      $\sigma^2 = \text{Var}(X) = \sum (x - \mu)^2 f(x) = \left[\sum x^2 f(x)\right] - \mu^2$
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>5.2 Binomial Distribution</h3>
+    <div class="formula-box">
+      Conditions: fixed $n$, two outcomes, constant $p$, independent trials<br>
+      $\displaystyle P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$<br>
+      $\mu = np$, $\sigma^2 = np(1-p)$
+    </div>
+    <div class="example">
+      <strong>Excel:</strong> <code>=BINOM.DIST(number_s, trials, probability_s, cumulative)</code>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CHAPTER 6 ========== -->
+<div id="ch6" class="chapter">
+  <h2>Chapter 6 — Continuous Probability Distributions</h2>
+
+  <div class="section">
+    <h3>6.1 Uniform Distribution</h3>
+    <div class="formula-box">
+      $f(x) = \dfrac{1}{b-a}$ for $a \le x \le b$<br>
+      $P(c < X < d) = \dfrac{d-c}{b-a}$
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>6.2 Normal Distribution</h3>
+    <div class="formula-box">
+      $X \sim N(\mu, \sigma)$ &emsp; Bell-shaped, symmetric<br>
+      $z = \dfrac{X - \mu}{\sigma}$ &emsp; Standard normal: $Z \sim N(0, 1)$
+    </div>
+    <div class="example">
+      <strong>Excel functions:</strong><br>
+      <code>=NORM.DIST(x, mean, std_dev, TRUE)</code> — cumulative probability<br>
+      <code>=NORM.INV(probability, mean, std_dev)</code> — percentile (inverse)
+    </div>
+  </div>
+</div>
+
+<div class="back-link">
+  <a href="index.html">← Back to Formula Families</a>
+</div>
+
+<footer>
+  <p>STK110 Stats Notes – Quarter 2 &bull; University of Pretoria</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Lab — WTW 152 Interactive</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <!-- KaTeX for math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});">
+  </script>
+</head>
+<body>
+  <div class="lab-page">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="back-link">← Home</a>
+        <h2>📐 Math Lab</h2>
+        <p class="sidebar-subtitle">WTW 152 — Theory</p>
+      </div>
+      <nav class="lecture-list" id="lectureList">
+        <!-- Populated by math-lab.js -->
+      </nav>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="content-area" id="contentArea">
+      <div class="welcome-message">
+        <h1>Welcome to the Math Lab</h1>
+        <p>Select a lecture from the sidebar to view its mathematical theory, formulas, and explanations.</p>
+        <p class="hint">Click any lecture to get started. Use the group headers to collapse/expand sections.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/math-lab/math-lab.js"></script>
+</body>
+</html>

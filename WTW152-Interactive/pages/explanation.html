@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explanation — WTW 152 Interactive</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});">
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <a href="math-lab.html" class="back-btn" title="Back to Math Lab">← Back to Math Lab</a>
+      <div class="header-gold-line"></div>
+      <h1 class="app-title">📖 <span class="gold">Explanation</span></h1>
+      <p class="app-subtitle" id="explanationSubtitle">Full topic explanation</p>
+    </header>
+
+    <main class="explanation-content" id="explanationContent">
+      <div class="placeholder-content">
+        <div class="placeholder-icon">📖</div>
+        <p>Loading explanation...</p>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>WTW 152 — University of Pretoria &bull; Interactive Learning Tool</p>
+    </footer>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/math-lab/explanation.js"></script>
+</body>
+</html>

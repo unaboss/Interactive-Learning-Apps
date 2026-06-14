@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Lab — WTW 152 Interactive</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="header-gold-line"></div>
+      <h1 class="app-title" id="exerciseTitle">💻 <span class="gold">Coding Lab</span></h1>
+      <p class="app-subtitle">Work through the exercises. Use the dictionary for help.</p>
+    </header>
+
+    <div class="lab-page lab-page--coding">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="coding-lab.html" class="back-link">← Coding Lab</a>
+          <h2 id="sidebarGroupTitle">📚 Exercises</h2>
+          <p class="sidebar-subtitle">Select a question</p>
+        </div>
+        <nav class="lecture-list" id="groupList">
+          <!-- Populated by coding-lab.js -->
+        </nav>
+      </aside>
+
+      <!-- Main Content: 2x2 Grid -->
+      <main class="coding-grid" id="codingGrid">
+        <!-- Top-Left: Output Window -->
+        <div class="coding-panel coding-panel--output" id="outputPanel">
+          <div class="panel-header">
+            <span class="panel-icon">📤</span>
+            <span>Output</span>
+            <button class="panel-btn" id="clearOutputBtn" title="Clear output">Clear</button>
+          </div>
+          <div class="panel-body output-body" id="outputBody">
+            <div class="output-placeholder" id="outputPlaceholder">
+              <div class="placeholder-icon">▶️</div>
+              <p>Run your code to see output here.</p>
+              <p class="hint">Python is loading… <span id="pyStatus">⏳</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Code Editor (full height) -->
+        <div class="coding-panel coding-panel--editor" id="editorPanel">
+          <div class="panel-header">
+            <span class="panel-icon">📝</span>
+            <span>Code Editor</span>
+            <span class="panel-lang">Python 3</span>
+          </div>
+          <textarea class="code-editor" id="codeEditor" placeholder="# Write your Python code here..." spellcheck="false"></textarea>
+          <div class="editor-actions">
+            <button class="btn btn--run" id="runBtn" disabled>▶ Run</button>
+            <button class="btn btn--check" id="checkBtn" disabled>✓ Check</button>
+            <button class="btn btn--reset" id="resetBtn">↺ Reset</button>
+          </div>
+        </div>
+
+        <!-- Bottom-Left: Question / Instructions -->
+        <div class="coding-panel coding-panel--question" id="questionPanel">
+          <div class="panel-header">
+            <span class="panel-icon">📋</span>
+            <span>Question</span>
+          </div>
+          <div class="panel-body question-body" id="questionBody">
+            <div class="question-placeholder" id="questionPlaceholder">
+              <div class="placeholder-icon">👈</div>
+              <p>Select a question from the sidebar.</p>
+            </div>
+          </div>
+          <div class="question-footer">
+            <button class="btn btn--try" id="tryItBtn">📖 Try It Yourself</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Code Dictionary Popup (hidden by default) -->
+    <div class="popup-overlay" id="dictPopup" style="display:none;">
+      <div class="popup-dialog popup-dialog--dict">
+        <div class="popup-header">
+          <h3>📖 Code Dictionary</h3>
+          <button class="popup-close" id="dictCloseBtn">✕</button>
+        </div>
+        <div class="popup-body dict-body" id="dictBody">
+          <!-- Populated by coding-lab.js -->
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <p>WTW 152 — University of Pretoria &bull; Interactive Learning Tool</p>
+    </footer>
+  </div>
+
+  <!-- Pyodide for real Python execution -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/coding-lab/exercises.js"></script>
+  <script src="../js/coding-lab/runner.js"></script>
+  <script src="../js/coding-lab/coding-lab.js"></script>
+</body>
+</html>
