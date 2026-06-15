@@ -2,6 +2,8 @@
 (function() {
     'use strict';
 
+    let mathJaxRendering = false;
+
     var currentTheme = null;
     var currentUnit = null;
     var currentCards = [];
@@ -118,9 +120,17 @@
     // ===== MATH RENDERING (MathJax) =====
     function renderMath() {
         if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+            if (mathJaxRendering) return;
+            mathJaxRendering = true;
             try {
-                MathJax.typesetPromise();
-            } catch(e) { /* MathJax runs async */ }
+                MathJax.typesetPromise().then(function() {
+                    mathJaxRendering = false;
+                }).catch(function() {
+                    mathJaxRendering = false;
+                });
+            } catch(e) {
+                mathJaxRendering = false;
+            }
         }
     }
 
