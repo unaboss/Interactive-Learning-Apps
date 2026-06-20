@@ -1,0 +1,51 @@
+(c) p q ∼p ∼q ∼p∧∼q p∨(∼p∧∼q) q →p
+T T F F F T T
+T F F T F T T
+F T T F F F F
+F F T T T T T
+The two given statement forms have the same truth values what-
+ever the truth values of p and q are.
+Therefore: Yes, p∨(∼p∧∼q) is logically equivalent to q →p.
+(d) p q r p∨q (p∨q)∧r p∧r (p∧r)∨q
+T T T T T T T
+T T F T F F T
+T F T T T T T
+T F F T F F F
+F T T T T F T
+F T F T F F T
+F F T F F F F
+F F F F F F F
+In row 2, (p∨q)∧r is false but (p∧r)∨q is true.
+Therefore: No, (p∨q)∧r is not logically equivalent to (p∧r)∨q.
+4. (a) Tautology: The given statement form says that at least one of p
+and q is true or both p and q are false. That always holds.
+(b) Neither: If p is true and q is true, then the given statement form
+is false; otherwise, the given statement form is vacuously true.
+(c) Contradiction: p ∨ ∼p is always true (p is true or false), and
+q∧∼q is always false (it is impossible for q to be both true and
+falsesimultaneously),sothegivenstatementformisalwaysfalse.
+(d) Tautology: If p is false then p → q is vacuously true; if p is true
+then p is true. In either case, at least one of p→q and p is true,
+so (p→q)∨p is true.
+5. (a) ∼(q∨∼p)
+≡∼q∧∼(∼p) (De Morgan’s law)
+≡∼q∧p (double negative law)
+≡p∧∼q (commutative law)
+≡(p∧∼q)∨c (identity law).
+(b) Westartwiththerightsideandworktowardtheleftside. (Either
+direction is OK.)
+p→(q∧r)
+≡∼p∨(q∧r) (implication law)
+≡(∼p∨q)∧(∼p∨r) (distributive law)
+≡(p→q)∧(p→r) (implication law twice).
+(c) p∨∼(p→q)
+≡p∨∼(∼p∨q) (implication law)
+≡p∨(∼(∼p)∧∼q) (De Morgan’s law)
+≡p∨(p∧∼q) (double negative law)
+≡p (absorption law).
+(d) ∼p↔∼q
+≡(∼p→∼q)∧(∼q →∼p) (biconditional law)
+≡(q →p)∧(p→q) (contrapositive law twice)
+≡(p→q)∧(q →p) (commutative law)
+≡p↔q (biconditional law).
+2

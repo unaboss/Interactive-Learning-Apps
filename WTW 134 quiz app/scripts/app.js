@@ -175,32 +175,55 @@
             '<div class="formula-content">' + data.content + '</div></div>';
     }
 
+    // ===== MATH WRAPPING =====
+    function wrapMath(str) {
+        if (/\$/.test(str) || /\\\(/.test(str)) return str;
+        var hasMath = /[∫∛√∞πΔℝ∑±≈≤≥≠→·×÷∂∇°′″↦⇒⇔∈∉∪∩∀∃]/.test(str) ||
+                      /\\[a-zA-Z]/.test(str) ||
+                      /[a-zA-Z]'\s*\(/.test(str) ||
+                      /\^[\d{]/ .test(str) ||
+                      /_[\d{a-z}]/.test(str) ||
+                      /\[\[.*\]\]/.test(str) ||
+                      /\b(lim|ln|log|sin|cos|tan)\b/.test(str) ||
+                      /[A-Za-z]\s*\([^)]*\)\s*=\s*/.test(str) ||
+                      /[a-z]\s*=\s*[a-z]\(/.test(str) ||
+                      /\d\s*[+\-*/^]\s*[a-z(]/.test(str) ||
+                      /[a-z]\s*[+\-*/^]\s*\d/.test(str) ||
+                      /\^[a-zA-Z]/.test(str);
+        if (!hasMath) return str;
+        var special = (str.match(/[=+\-*/^_(){}[\]<>~|]/g) || []).length;
+        var digits = (str.match(/\d/g) || []).length;
+        var ratio = str.length > 0 ? (special + digits) / str.length : 0;
+        if (ratio > 0.12) return '$' + str + '$';
+        return str;
+    }
+
     // ===== BUILD CARD HTML =====
-    function buildCardHTML(themeKey, unitName, idx, card, isRandom) {
+    function buildCardHTML(themeKey, unitName, idx, card, isRandom, total) {
         var st = getCardStatus(themeKey, unitName, idx);
         var knownClass = st === 'known' ? ' card-known' : (st === 'unknown' ? ' card-unknown' : '');
         
         var graphBtn = '';
         if (card.graph) {
-            graphBtn = '<br><button class="graph-btn" onclick="event.stopPropagation(); window.showGraph(\'' +
-                card.graph + '\',' + (card.xMin||-5) + ',' + (card.xMax||5) + ',' + (card.yMin||-5) + ',' + (card.yMax||5) + ')">📈 Show Graph</button>';
+            graphBtn = '<br><button class="graph-btn" data-graph=\'' +
+                JSON.stringify({fn: card.graph, xMin: card.xMin||-5, xMax: card.xMax||5, yMin: card.yMin||-5, yMax: card.yMax||5}) +
+                '\'>📈 Show Graph</button>';
         }
         
         var sourceHtml = card.source ? '<div class="card-source">📖 ' + card.source + '</div>' : '';
         var diffHtml = card.difficulty ? '<span class="difficulty-badge">' + card.difficulty + '</span>' : '';
         
-        // Wrap math expressions in $...$ if not already wrapped (for MathJax)
-        var questionText = card.q;
-        var answerText = card.a;
-        // MathJax needs $...$ - we assume questions already have them since we wrote them that way
+        var questionText = wrapMath(card.q);
+        var answerText = wrapMath(card.a);
         
         var themeLabel = isRandom ? '<small style="color:#666;">' + card.theme + ' – ' + card.unitName + '</small><br>' : '';
         
+        var denom = total || '';
         return '<div class="card' + knownClass + '" data-theme="' + themeKey + '" data-unit="' + unitName + '" data-idx="' + idx + '">' +
             '<div class="card-inner">' +
             '<div class="card-front">' +
             themeLabel +
-            '<span class="card-num">' + (idx + 1) + '/' + (isRandom ? '' : '') + '</span>' +
+            '<span class="card-num">' + (idx + 1) + '/' + denom + '</span>' +
             diffHtml +
             questionText + graphBtn +
             sourceHtml +
@@ -209,8 +232,8 @@
             (card.difficulty ? '<span class="difficulty-badge" style="margin-bottom:8px;">' + card.difficulty + '</span>' : '') +
             '<strong>Answer:</strong><br>' + answerText +
             '<div class="card-actions">' +
-            '<button class="known-btn" onclick="event.stopPropagation(); markKnown(\'' + themeKey + '\',\'' + unitName + '\',' + idx + ')">✅ Got it</button>' +
-            '<button class="unknown-btn" onclick="event.stopPropagation(); markUnknown(\'' + themeKey + '\',\'' + unitName + '\',' + idx + ')">❌ Still learning</button>' +
+            '<button class="known-btn">✅ Got it</button>' +
+            '<button class="unknown-btn">❌ Still learning</button>' +
             '</div></div></div></div>';
     }
 
@@ -227,31 +250,48 @@
         }
         var total = cards.length;
         var pct = total > 0 ? Math.round((knownCount / total) * 100) : 0;
-
         actionBar.innerHTML =
-            '<button class="back-btn" onclick="goHome()">← Back to Themes</button>' +
-            '<button class="shuffle-btn" onclick="shuffleQuiz(\'' + themeKey + '\',\'' + unitName + '\')">🔀 Shuffle Cards</button>' +
+            '<button class="back-btn">← Back to Themes</button>' +
+            '<button class="shuffle-btn" data-theme="' + themeKey + '" data-unit="' + unitName.replace(/"/g, '&quot;') + '">🔀 Shuffle Cards</button>' +
             '<span class="quiz-progress">✅ ' + knownCount + ' / ❌ ' + unknownCount + ' / 📝 ' + total + ' (' + pct + '%)</span>';
 
         var html = '<h2>' + theme.name + ' → ' + unitName + '</h2>';
+
         html += renderFormula(themeKey);
         html += '<div class="quiz-grid">';
 
         for (var ci = 0; ci < cards.length; ci++) {
-            html += buildCardHTML(themeKey, unitName, ci, cards[ci], false);
+            html += buildCardHTML(themeKey, unitName, ci, cards[ci], false, cards.length);
         }
         html += '</div>';
         mainContent.innerHTML = html;
 
-        // Click-to-flip using event delegation on quiz-grid
+        // Event delegation on quiz-grid (click-to-flip, known/unknown, graph buttons)
         var grid = document.querySelector('.quiz-grid');
         if (grid) {
-            grid.addEventListener('click', function(e) {
+            if (grid._listener) {
+                grid.removeEventListener('click', grid._listener);
+            }
+            grid._listener = function(e) {
                 var cardEl = e.target.closest('.card');
                 if (!cardEl) return;
-                if (e.target.closest('button')) return;
+                if (e.target.closest('button')) {
+                    var btn = e.target.closest('button');
+                    if (btn.classList.contains('known-btn')) {
+                        window.markKnown(cardEl.dataset.theme, cardEl.dataset.unit, parseInt(cardEl.dataset.idx));
+                    } else if (btn.classList.contains('unknown-btn')) {
+                        window.markUnknown(cardEl.dataset.theme, cardEl.dataset.unit, parseInt(cardEl.dataset.idx));
+                    } else if (btn.classList.contains('graph-btn')) {
+                        try {
+                            var g = JSON.parse(btn.dataset.graph);
+                            window.showGraph(g.fn, g.xMin, g.xMax, g.yMin, g.yMax);
+                        } catch(e) {}
+                    }
+                    return;
+                }
                 cardEl.classList.toggle('flipped');
-            });
+            };
+            grid.addEventListener('click', grid._listener);
         }
         renderMath();
         updateAllProgress();
@@ -270,6 +310,7 @@
             '<h3 onclick="this.nextElementSibling.classList.toggle(\'show\')">📄 ' + full.title + ' <span class="hint">(click to expand)</span></h3>' +
             '<div class="formula-content">' + full.content + '</div></div>' +
             '<p style="text-align:center;margin:30px;font-size:1.2em;">Select a theme above or try the <strong>Random Mix Test</strong>!</p>';
+        actionBar.classList.remove('quiz-mode');
         updateAllProgress();
     };
 
@@ -280,17 +321,32 @@
         mainNav.style.display = 'none';
         var theme = themeData[themeKey];
         if (!theme) { window.goHome(); return; }
-        actionBar.innerHTML = '<button class="back-btn" onclick="goHome()">← Back to Themes</button>';
+        actionBar.innerHTML = '<button class="back-btn">← Back to Themes</button>';
+        actionBar.classList.remove('quiz-mode');
         var html = '<h2>' + theme.name + '</h2>';
         html += renderFormula(themeKey);
-        html += '<div class="unit-buttons">';
+        html += '<div class="unit-buttons" data-theme="' + themeKey + '">';
         for (var unitName in theme.units) {
             if (!theme.units.hasOwnProperty(unitName)) continue;
             var count = theme.units[unitName].length;
-            html += '<button class="unit-btn" onclick="showQuiz(\'' + themeKey + '\',\'' + unitName + '\')">' + unitName + ' (' + count + ')</button>';
+            html += '<button class="unit-btn" data-unit="' + unitName.replace(/"/g, '&quot;') + '">' + unitName + ' (' + count + ')</button>';
         }
         html += '</div>';
         mainContent.innerHTML = html;
+
+        // Event delegation for unit buttons
+        var ub = document.querySelector('.unit-buttons');
+        if (ub) {
+            if (ub._listener) {
+                ub.removeEventListener('click', ub._listener);
+            }
+            ub._listener = function(e) {
+                var btn = e.target.closest('.unit-btn');
+                if (!btn) return;
+                window.showQuiz(ub.dataset.theme, btn.dataset.unit);
+            };
+            ub.addEventListener('click', ub._listener);
+        }
         updateAllProgress();
     };
 
@@ -336,7 +392,7 @@
         var total = cards.length;
         var pct = total > 0 ? Math.round((known / total) * 100) : 0;
         var span = document.querySelector('.quiz-progress');
-        if (span) span.textContent = '✅ ' + known + ' / ❌ ' + unknown + ' / 📝 ' + total + ' (' + pct + '%)';
+        if (span) { span.textContent = '✅ ' + known + ' / ❌ ' + unknown + ' / 📝 ' + total + ' (' + pct + '%)'; }
     }
 
     window.markKnown = function(themeKey, unitName, idx) {
@@ -398,7 +454,8 @@
         currentUnit = null;
         currentCards = [];
         mainNav.style.display = 'none';
-        actionBar.innerHTML = '<button class="back-btn" onclick="goHome()">← Back to Themes</button>';
+        actionBar.innerHTML = '<button class="back-btn">← Back to Themes</button>';
+        actionBar.classList.remove('quiz-mode');
         var html = '<h2>🎲 Random Mix Test (' + selected.length + ' questions)</h2>';
         var full = formulaData.full;
         html += '<div class="formula-section">' +
@@ -407,19 +464,36 @@
         html += '<div class="quiz-grid">';
 
         for (var si = 0; si < selected.length; si++) {
-            html += buildCardHTML(selected[si].themeKey, selected[si].unit, selected[si].idx, selected[si], true);
+            html += buildCardHTML(selected[si].themeKey, selected[si].unit, selected[si].idx, selected[si], true, selected.length);
         }
         html += '</div>';
         mainContent.innerHTML = html;
 
         var grid = document.querySelector('.quiz-grid');
         if (grid) {
-            grid.addEventListener('click', function(e) {
+            if (grid._listener) {
+                grid.removeEventListener('click', grid._listener);
+            }
+            grid._listener = function(e) {
                 var cardEl = e.target.closest('.card');
                 if (!cardEl) return;
-                if (e.target.closest('button')) return;
+                if (e.target.closest('button')) {
+                    var btn = e.target.closest('button');
+                    if (btn.classList.contains('known-btn')) {
+                        window.markKnown(cardEl.dataset.theme, cardEl.dataset.unit, parseInt(cardEl.dataset.idx));
+                    } else if (btn.classList.contains('unknown-btn')) {
+                        window.markUnknown(cardEl.dataset.theme, cardEl.dataset.unit, parseInt(cardEl.dataset.idx));
+                    } else if (btn.classList.contains('graph-btn')) {
+                        try {
+                            var g = JSON.parse(btn.dataset.graph);
+                            window.showGraph(g.fn, g.xMin, g.xMax, g.yMin, g.yMax);
+                        } catch(e) {}
+                    }
+                    return;
+                }
                 cardEl.classList.toggle('flipped');
-            });
+            };
+            grid.addEventListener('click', grid._listener);
         }
         renderMath();
         updateAllProgress();
@@ -442,6 +516,19 @@
             var theme = btn.getAttribute('data-theme');
             if (theme && themeData[theme]) {
                 window.showThemeUnits(theme);
+            }
+        });
+    }
+
+    // Persistent event delegation on action bar (back, shuffle)
+    if (actionBar) {
+        actionBar.addEventListener('click', function(e) {
+            var btn = e.target.closest('button');
+            if (!btn) return;
+            if (btn.classList.contains('back-btn')) {
+                window.goHome();
+            } else if (btn.classList.contains('shuffle-btn')) {
+                window.shuffleQuiz(btn.dataset.theme, btn.dataset.unit);
             }
         });
     }
