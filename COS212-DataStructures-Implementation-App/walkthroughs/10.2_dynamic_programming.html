@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10.2 Dynamic Programming – Walkthrough</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="top-bar"><div class="logo">📘 COS212</div>
+    <nav><a href="../index.html">Home</a><a href="../chapters/chapter8.html">Ch8</a><a href="../chapters/chapter9.html">Ch9</a><a href="../chapters/chapter10.html">Ch10</a></nav>
+  </header>
+  <div class="breadcrumb"><a href="../index.html">Home</a> > <a href="../chapters/chapter10.html">Ch10</a> > 10.2 Dynamic Programming</div>
+  <div class="walkthrough-container">
+    <div class="simulation">
+      <h2>🔍 Fibonacci Table</h2>
+      <table id="dpTable" style="width:100%; margin-bottom:12px;"><thead><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>Fib(n)</td><td>0</td><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td></tr></tbody></table>
+      <button onclick="nextStep()" class="next-btn">▶ Next Step</button>
+      <button onclick="resetSteps()" class="reset-btn">🔄 Reset</button>
+    </div>
+    <div class="step-table">
+      <h2>📊 Subproblem Order</h2>
+      <table id="traceTable"><thead><tr><th>Step</th><th>Compute</th><th>Value</th></tr></thead><tbody id="traceBody"></tbody></table>
+    </div>
+  </div>
+  <footer class="walkthrough-footer">
+    <label><input type="checkbox" id="completeCheck" onchange="markComplete('ch10_10.2')"/> Mark as completed</label>
+    <div class="nav-links">
+      <a href="10.1_huffman.html">← Previous</a>
+      <a href="10.3_skip_lists.html">Next (10.3) →</a>
+    </div>
+  </footer>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    const steps = [
+      { compute: "Fib(0)", value: 0 },
+      { compute: "Fib(1)", value: 1 },
+      { compute: "Fib(2) = Fib(1)+Fib(0)", value: 1 },
+      { compute: "Fib(3) = Fib(2)+Fib(1)", value: 2 },
+      { compute: "Fib(4) = Fib(3)+Fib(2)", value: 3 },
+      { compute: "Fib(5) = Fib(4)+Fib(3)", value: 5 }
+    ];
+    let step = -1;
+    function updateDisplay() {
+      const tbody = document.getElementById('traceBody');
+      tbody.innerHTML = '';
+      if (step >= 0 && step < steps.length) {
+        for (let i = 0; i <= step; i++) {
+          const s = steps[i];
+          const row = document.createElement('tr');
+          row.innerHTML = '<td>' + (i+1) + '</td><td>' + s.compute + '</td><td>' + s.value + '</td>';
+          tbody.appendChild(row);
+        }
+      }
+    }
+    function nextStep() { if (step < steps.length-1) { step++; updateDisplay(); } }
+    function resetSteps() { step = -1; updateDisplay(); }
+    function markComplete(key) { localStorage.setItem(key, document.getElementById('completeCheck').checked); }
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('completeCheck').checked = localStorage.getItem('ch10_10.2') === 'true';
+      resetSteps();
+    });
+  </script>
+</body>
+</html>

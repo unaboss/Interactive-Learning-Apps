@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chapter 8 – Disjoint Sets | COS212</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <header class="top-bar">
+        <div class="logo">📘 COS212</div>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="chapter8.html">Ch8</a>
+            <a href="chapter9.html">Ch9</a>
+            <a href="chapter10.html">Ch10</a>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="../index.html">Home</a> > Chapter 8 – Disjoint Sets & Union-Find
+    </div>
+
+    <div class="chapter-layout">
+        <aside class="sidebar">
+            <h3>📋 Checklist</h3>
+            <ul>
+                <li><a href="#definitions">Definitions</a></li>
+                <li><a href="#8.1">8.1 Draw Sets & Equivalence</a></li>
+                <li><a href="#8.2">8.2 Forest Representation</a></li>
+                <li><a href="#8.3">8.3 Convert Forest to Array</a></li>
+                <li><a href="#8.4">8.4 Simple Union</a></li>
+                <li><a href="#8.5">8.5 Identify Roots</a></li>
+                <li><a href="#8.6">8.6 Trace Find (with Path Compression)</a></li>
+                <li><a href="#8.7">8.7 Perform Union (by Size/Rank)</a></li>
+                <li><a href="#8.8">8.8 Applications & Cycle Detection</a></li>
+            </ul>
+            <div class="progress-box">
+                <span>Progress: <strong id="ch8Progress">0</strong> / 8</span>
+                <div class="progress-bar"><div id="ch8Bar" style="width:0%"></div></div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <h1>Chapter 8 – Disjoint Sets (Union-Find)</h1>
+
+            <details class="definitions" id="definitions">
+                <summary>📖 Important Definitions</summary>
+                <ul>
+                    <li><strong>Disjoint Set</strong> – collection of elements where no element appears in more than one set.</li>
+                    <li><strong>Equivalence Relation</strong> – reflexive, symmetric, transitive, partitions a set into equivalence classes.</li>
+                    <li><strong>Union-Find (DSU)</strong> – data structure supporting <code>find(x)</code> (which set?) and <code>union(x,y)</code> (merge sets).</li>
+                    <li><strong>Parent Array</strong> – <code>parent[i] = -1</code> means i is a root; otherwise it's the parent index. Negative values store negative size.</li>
+                    <li><strong>Union-by-Size / Rank</strong> – attach smaller tree under larger tree.</li>
+                    <li><strong>Path Compression</strong> – during find, make each node point directly to root.</li>
+                    <li><strong>Cycle Detection</strong> – edge (u,v) creates a cycle if <code>find(u) == find(v)</code>.</li>
+                </ul>
+            </details>
+
+            <section class="topic" id="8.1" data-topic="8.1">
+                <h2>8.1 Draw Sets & Equivalence Classes</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Represent a partition of elements as circles (sets). Elements in same set are connected by an equivalence relation.</div>
+                <div class="worked-example">
+                    <strong>📝 Worked Example</strong>
+                    <p>Given elements {0,1,2,3} with relation ~ where 0~1 and 2~3, draw the sets.</p>
+                </div>
+                <a class="walkthrough-btn" href="../walkthroughs/8.1_draw_sets.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="8.2" data-topic="8.2">
+                <h2>8.2 Forest Representation</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Trees where each node points to its parent; roots represent the set.</div>
+                <div class="worked-example">
+                    <strong>📝 Worked Example</strong>
+                    <p>Convert the two sets from 8.1 into a parent array representation.</p>
+                    <p>Initial: parent = [-1, -1, -1, -1]</p>
+                </div>
+                <a class="walkthrough-btn" href="../walkthroughs/8.2_forest_rep.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="8.3" data-topic="8.3">
+                <h2>8.3 Convert Forest to Array</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Given a forest diagram, fill in the corresponding parent array.</div>
+                <div class="worked-example">
+                    <strong>📝 Worked Example</strong>
+                    <p>Forest: 0→1, 2→3. Write the parent array.</p>
+                </div>
+                <a class="walkthrough-btn" href="../walkthroughs/8.3_convert_array.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="8.4" data-topic="8.4">
+                <h2>8.4 Simple Union (Without Heuristics)</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Merge two sets by making one root point to the other. No size/rank optimization.</div>
+                <div class="worked-example">
+                    <strong>📝 Worked Example</strong>
+                    <p>Perform union(0,1), union(2,3), union(0,2) using simple union.</p>
+                </div>
+                <a class="walkthrough-btn" href="../walkthroughs/8.4_simple_union.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="8.5" data-topic="8.5">
+                <h2>8.5 Identify Roots from Parent Array</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Scan the parent array; any element with parent = -1 (or negative) is a root.</div>
+                <div class="worked-example">
+                    <strong>📝 Worked Example</strong>
+                    <p>Given parent = [-2, 0, 0, 2, -1, 4], identify which indices are roots.</p>
+                </div>
+                <a class="walkthrough-btn" href="../walkthroughs/8.5_identify_roots.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="8.6" data-topic="8.6">
+                <h2>8.6 Trace Find (with Path Compression)</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Follow parent pointers until you reach a root. Then compress the path so future finds are faster.</div>
+                <div class="worked-example">
+                    <strong>📝 Worked Example</strong>
+                    <p>Trace find(5) on parent = [-6, 0, 0, 2, 0, 4] showing path compression.</p>
+                </div>
+                <a class="walkthrough-btn" href="../walkthroughs/8.6_trace_find.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="8.7" data-topic="8.7">
+                <h2>8.7 Perform Union (by Size / Rank)</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Attach the smaller tree under the larger tree to keep height small.</div>
+                <div class="worked-example">
+                    <strong>📝 Worked Example</strong>
+                    <p>Perform union(0,1), union(2,3), union(0,2) using union-by-size.</p>
+                </div>
+                <a class="walkthrough-btn" href="../walkthroughs/8.7_perform_union.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="8.8" data-topic="8.8">
+                <h2>8.8 Applications & Cycle Detection</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Use Union-Find to detect cycles in an undirected graph during Kruskal's MST.</div>
+                <div class="worked-example">
+                    <strong>📝 Worked Example</strong>
+                    <p>Check edges (0,1), (2,3), (0,2), (1,2). Which creates a cycle?</p>
+                </div>
+                <a class="walkthrough-btn" href="../walkthroughs/8.8_cycle_detection.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+        </main>
+    </div>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        const ch8Topics = ["8.1","8.2","8.3","8.4","8.5","8.6","8.7","8.8"];
+        function updateCh8Progress() {
+            let done = 0;
+            ch8Topics.forEach(t => { if(localStorage.getItem('ch8_'+t) === 'true') done++; });
+            document.getElementById('ch8Progress').textContent = done;
+            document.getElementById('ch8Bar').style.width = (done/ch8Topics.length*100)+'%';
+        }
+        updateCh8Progress();
+        document.querySelectorAll('.topic').forEach(el => {
+            const id = el.dataset.topic;
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = localStorage.getItem('ch8_'+id) === 'true';
+            cb.addEventListener('change', function() {
+                localStorage.setItem('ch8_'+id, this.checked);
+                updateCh8Progress();
+            });
+            el.prepend(cb);
+        });
+    </script>
+</body>
+</html>

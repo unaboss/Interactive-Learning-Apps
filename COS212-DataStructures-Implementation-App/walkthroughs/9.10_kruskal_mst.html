@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>9.10 Kruskal's MST – Walkthrough</title><link rel="stylesheet" href="../assets/css/style.css"/></head>
+<body>
+<header class="top-bar"><div class="logo">📘 COS212</div><nav><a href="../index.html">Home</a><a href="../chapters/chapter8.html">Ch8</a><a href="../chapters/chapter9.html">Ch9</a><a href="../chapters/chapter10.html">Ch10</a></nav></header>
+<div class="breadcrumb"><a href="../index.html">Home</a> > <a href="../chapters/chapter9.html">Ch9</a> > 9.10 Kruskal's MST</div>
+<div class="walkthrough-container">
+<div class="simulation"><h2>🔍 Kruskal with Union‑Find</h2><svg id="graphCanvas" width="450" height="300"></svg><br/><button onclick="nextStep()" class="next-btn">▶ Next Step</button><button onclick="resetSteps()" class="reset-btn">🔄 Reset</button></div>
+<div class="step-table"><h2>📊 Edge Selection</h2><table id="traceTable"><thead><tr><th>Step</th><th>Edge (w)</th><th>find(u) vs find(v)</th><th>Add?</th></tr></thead><tbody id="traceBody"></tbody></table></div>
+</div>
+<footer class="walkthrough-footer"><label><input type="checkbox" id="completeCheck" onchange="markComplete('ch9_9.10')"/> Mark as completed</label><div class="nav-links"><a href="9.9_prim_mst.html">← Previous</a><a href="../chapters/chapter10.html">Next Chapter →</a></div></footer>
+<script src="../assets/js/app.js"></script>
+<script>
+const steps=[
+{edge:"(1,2,1)",find:"1 vs 2",add:"Yes"},
+{edge:"(0,1,2)",find:"0 vs 1",add:"Yes"},
+{edge:"(0,2,3)",find:"0 vs 0 (cycle)",add:"No"},
+{edge:"(1,3,4)",find:"0 vs 3",add:"Yes"},
+{edge:"(2,3,5)",find:"0 vs 0 (skip)",add:"No"}
+];
+let step=-1;
+const svg=document.getElementById('graphCanvas');
+const pos=[[80,50],[200,50],[140,150],[280,150]];
+const allE=[[0,1,2],[0,2,3],[1,2,1],[1,3,4],[2,3,5]];
+function draw(mst){
+ const ns='http://www.w3.org/2000/svg';svg.innerHTML='';
+ allE.forEach(e=>{
+  const l=document.createElementNS(ns,'line');
+  l.setAttribute('x1',pos[e[0]][0]);l.setAttribute('y1',pos[e[0]][1]);
+  l.setAttribute('x2',pos[e[1]][0]);l.setAttribute('y2',pos[e[1]][1]);
+  const inM=mst.some(m=>(m[0]===e[0]&&m[1]===e[1])||(m[0]===e[1]&&m[1]===e[0]));
+  l.setAttribute('stroke',inM?'#d32f2f':'#1565c0');l.setAttribute('stroke-width',inM?'4':'2');
+  svg.appendChild(l);
+  const mx=(pos[e[0]][0]+pos[e[1]][0])/2,my=(pos[e[0]][1]+pos[e[1]][1])/2-10;
+  const t=document.createElementNS(ns,'text');
+  t.setAttribute('x',mx);t.setAttribute('y',my);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','12');
+  t.textContent=e[2];svg.appendChild(t);
+ });
+ pos.forEach((n,i)=>{
+  const g=document.createElementNS(ns,'g');const c=document.createElementNS(ns,'circle');
+  c.setAttribute('cx',n[0]);c.setAttribute('cy',n[1]);c.setAttribute('r','20');
+  c.setAttribute('fill','#e3f2fd');c.setAttribute('stroke','#1565c0');c.setAttribute('stroke-width','2');
+  g.appendChild(c);const t=document.createElementNS(ns,'text');
+  t.setAttribute('x',n[0]);t.setAttribute('y',n[1]+5);t.setAttribute('text-anchor','middle');t.textContent=i;
+  g.appendChild(t);svg.appendChild(g);
+ });
+}
+function upd(){
+ const tb=document.getElementById('traceBody');tb.innerHTML='';
+ if(step>=0&&step<steps.length){
+  for(let i=0;i<=step;i++){
+   const s=steps[i];const r=document.createElement('tr');
+   r.innerHTML=`<td>${i+1}</td><td>${s.edge}</td><td>${s.find}</td><td>${s.add}</td>`;
+   tb.appendChild(r);
+  }
+  const mst=steps.slice(0,step+1).filter(s=>s.add==="Yes").map(s=>{const p=s.edge.replace(/[()]/g,'').split(',').map(Number);return[p[0],p[1]];});
+  draw(mst);
+ }
+}
+function nextStep(){if(step<steps.length-1){step++;upd();}}
+function resetSteps(){step=-1;upd();}
+function markComplete(k){localStorage.setItem(k,document.getElementById('completeCheck').checked);}
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('completeCheck').checked=localStorage.getItem('ch9_9.10')==='true';resetSteps();});
+</script>
+</body>
+</html>

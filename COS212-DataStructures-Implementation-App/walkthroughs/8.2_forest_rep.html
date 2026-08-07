@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8.2 Forest Representation – Walkthrough</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <header class="top-bar"><div class="logo">📘 COS212</div>
+        <nav><a href="../index.html">Home</a><a href="../chapters/chapter8.html">Ch8</a><a href="../chapters/chapter9.html">Ch9</a><a href="../chapters/chapter10.html">Ch10</a></nav>
+    </header>
+    <div class="breadcrumb"><a href="../index.html">Home</a> > <a href="../chapters/chapter8.html">Ch8</a> > 8.2 Forest Representation</div>
+    <div class="walkthrough-container">
+        <div class="simulation">
+            <h2>🔍 Step‑by‑Step Simulation</h2>
+            <svg id="graphCanvas" width="400" height="300" viewBox="0 0 400 300"></svg><br/>
+            <button onclick="nextStep()" class="next-btn">▶ Next Step</button>
+            <button onclick="resetSteps()" class="reset-btn">🔄 Reset</button>
+        </div>
+        <div class="step-table">
+            <h2>📊 Trace Table</h2>
+            <table id="traceTable"><thead><tr><th>Element</th><th>Parent</th><th>Root?</th></tr></thead><tbody id="traceBody"></tbody></table>
+        </div>
+    </div>
+    <footer class="walkthrough-footer">
+        <label><input type="checkbox" id="completeCheck" onchange="markComplete('ch8_8.2')"/> Mark as completed</label>
+        <div class="nav-links">
+            <a href="8.1_draw_sets.html">← Previous</a>
+            <a href="8.3_convert_array.html">Next (8.3) →</a>
+        </div>
+    </footer>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        const steps = [
+            { parent: [-1, -1, -1, -1], roots: [0,1,2,3] },
+            { parent: [0, -1, -1, -1], roots: [0,2,3] },
+            { parent: [0, -1, 2, -1], roots: [0,2] }
+        ];
+        let step = -1;
+        const svg = document.getElementById('graphCanvas');
+        function drawForest(parent) {
+            const ns = 'http://www.w3.org/2000/svg';
+            svg.innerHTML = '';
+            const positions = [[80,50],[200,50],[320,50],[80,150],[200,150],[320,150]];
+            parent.forEach((p, i) => {
+                if (p !== -1) {
+                    const line = document.createElementNS(ns, 'line');
+                    line.setAttribute('x1', positions[p][0]); line.setAttribute('y1', positions[p][1]);
+                    line.setAttribute('x2', positions[i][0]); line.setAttribute('y2', positions[i][1]);
+                    line.setAttribute('stroke', '#1565c0'); line.setAttribute('stroke-width', '2');
+                    svg.appendChild(line);
+                }
+            });
+            parent.forEach((p, i) => {
+                const g = document.createElementNS(ns, 'g');
+                const circle = document.createElementNS(ns, 'circle');
+                circle.setAttribute('cx', positions[i][0]); circle.setAttribute('cy', positions[i][1]);
+                circle.setAttribute('r', '20');
+                circle.setAttribute('fill', p === -1 ? '#c8e6c9' : '#e3f2fd');
+                circle.setAttribute('stroke', '#1565c0'); circle.setAttribute('stroke-width', '2');
+                g.appendChild(circle);
+                const text = document.createElementNS(ns, 'text');
+                text.setAttribute('x', positions[i][0]); text.setAttribute('y', positions[i][1] + 5);
+                text.setAttribute('text-anchor', 'middle'); text.textContent = i;
+                g.appendChild(text);
+                svg.appendChild(g);
+            });
+        }
+        function updateDisplay() {
+            const tbody = document.getElementById('traceBody');
+            tbody.innerHTML = '';
+            if (step >= 0 && step < steps.length) {
+                const s = steps[step];
+                s.parent.forEach((p, i) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `<td>${i}</td><td>${p}</td><td>${p === -1 ? '✅' : ''}</td>`;
+                    tbody.appendChild(row);
+                });
+                drawForest(s.parent);
+            }
+        }
+        function nextStep() { if (step < steps.length - 1) { step++; updateDisplay(); } }
+        function resetSteps() { step = -1; updateDisplay(); }
+        function markComplete(key) { localStorage.setItem(key, document.getElementById('completeCheck').checked); }
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('completeCheck').checked = localStorage.getItem('ch8_8.2') === 'true';
+            resetSteps();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chapter 10 – Algorithm Design | COS212</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <header class="top-bar">
+        <div class="logo">📘 COS212</div>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="chapter8.html">Ch8</a>
+            <a href="chapter9.html">Ch9</a>
+            <a href="chapter10.html">Ch10</a>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="../index.html">Home</a> > Chapter 10 – Algorithm Design Techniques
+    </div>
+
+    <div class="chapter-layout">
+        <aside class="sidebar">
+            <h3>📋 Checklist</h3>
+            <ul>
+                <li><a href="#definitions">Definitions</a></li>
+                <li><a href="#10.1">10.1 Huffman Coding</a></li>
+                <li><a href="#10.2">10.2 Dynamic Programming</a></li>
+                <li><a href="#10.3">10.3 Skip Lists</a></li>
+            </ul>
+            <div class="progress-box">
+                <span>Progress: <strong id="ch10Progress">0</strong> / 3</span>
+                <div class="progress-bar"><div id="ch10Bar" style="width:0%"></div></div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <h1>Chapter 10 – Algorithm Design Techniques</h1>
+
+            <details class="definitions" id="definitions">
+                <summary>📖 Important Definitions</summary>
+                <ul>
+                    <li><strong>Huffman Coding</strong> – lossless data compression using variable-length codes based on frequency.</li>
+                    <li><strong>Prefix Code</strong> – no codeword is a prefix of another; ensures unambiguous decoding.</li>
+                    <li><strong>Huffman Tree</strong> – binary tree where leaves are characters, path to leaf gives the code.</li>
+                    <li><strong>Dynamic Programming</strong> – solving problems by breaking them into overlapping subproblems and storing results.</li>
+                    <li><strong>Optimal Substructure</strong> – optimal solution contains optimal solutions to subproblems.</li>
+                    <li><strong>Memoization</strong> – top-down DP with caching.</li>
+                    <li><strong>Skip List</strong> – probabilistic data structure with multiple levels for O(log n) search.</li>
+                    <li><strong>Height of Skip List</strong> – number of levels, determined probabilistically.</li>
+                </ul>
+            </details>
+
+            <section class="topic" id="10.1" data-topic="10.1">
+                <h2>10.1 Huffman Coding</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Assign shorter codes to frequent characters, longer codes to rare ones. Build a frequency tree and read codes from root to leaf.</div>
+                <div class="worked-example">
+                    <strong>📝 Worked Example</strong>
+                    <p>Frequencies: A:5, B:9, C:12, D:13, E:16, F:45. Build Huffman tree step by step.</p>
+                </div>
+                <a class="walkthrough-btn" href="../walkthroughs/10.1_huffman.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="10.2" data-topic="10.2">
+                <h2>10.2 Dynamic Programming</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Break a problem into smaller overlapping subproblems, solve each once, and store the answer. Used for Fibonacci, knapsack, LCS, etc.</div>
+                <div class="worked-example">
+                    <strong>📝 Worked Example</strong>
+                    <p>Fibonacci: F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2). Compute F(5) using DP table.</p>
+                </div>
+                <a class="walkthrough-btn" href="../walkthroughs/10.2_dp.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="10.3" data-topic="10.3">
+                <h2>10.3 Skip Lists</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> A linked list with multiple layers. Higher layers skip over many elements, making search O(log n) on average.</div>
+                <div class="worked-example">
+                    <strong>📝 Worked Example</strong>
+                    <p>Insert 3, 6, 9, 12 into a skip list. Show each level and how search for 9 works.</p>
+                </div>
+                <a class="walkthrough-btn" href="../walkthroughs/10.3_skip_lists.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+        </main>
+    </div>
+
+    <footer>University of Pretoria · COS212 Exam Preparation · 2026</footer>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        const ch10Topics = ["10.1","10.2","10.3"];
+        function updateCh10Progress() {
+            let done = 0;
+            ch10Topics.forEach(t => { if(localStorage.getItem('ch10_'+t) === 'true') done++; });
+            document.getElementById('ch10Progress').textContent = done;
+            document.getElementById('ch10Bar').style.width = (done/ch10Topics.length*100)+'%';
+        }
+        updateCh10Progress();
+        document.querySelectorAll('.topic').forEach(el => {
+            const id = el.dataset.topic;
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.style.marginRight = '8px';
+            cb.checked = localStorage.getItem('ch10_'+id) === 'true';
+            cb.addEventListener('change', function() {
+                localStorage.setItem('ch10_'+id, this.checked);
+                updateCh10Progress();
+            });
+            el.querySelector('h2').prepend(cb);
+        });
+    </script>
+</body>
+</html>

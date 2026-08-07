@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>10.1 Huffman Coding – Walkthrough</title><link rel="stylesheet" href="../assets/css/style.css"/></head>
+<body>
+<header class="top-bar"><div class="logo">📘 COS212</div><nav><a href="../index.html">Home</a><a href="../chapters/chapter8.html">Ch8</a><a href="../chapters/chapter9.html">Ch9</a><a href="../chapters/chapter10.html">Ch10</a></nav></header>
+<div class="breadcrumb"><a href="../index.html">Home</a> > <a href="../chapters/chapter10.html">Ch10</a> > 10.1 Huffman</div>
+<div class="walkthrough-container">
+<div class="simulation"><h2>🔍 Tree Building</h2><svg id="graphCanvas" width="450" height="300"></svg><br/><button onclick="nextStep()" class="next-btn">▶ Next Step</button><button onclick="resetSteps()" class="reset-btn">🔄 Reset</button></div>
+<div class="step-table"><h2>📊 Merge Steps</h2><table id="traceTable"><thead><tr><th>Step</th><th>Pick</th><th>New node</th><th>Remaining</th></tr></thead><tbody id="traceBody"></tbody></table></div>
+</div>
+<footer class="walkthrough-footer"><label><input type="checkbox" id="completeCheck" onchange="markComplete('ch10_10.1')"/> Mark as completed</label><div class="nav-links"><a href="10.2_dynamic_programming.html">Next (10.2) →</a></div></footer>
+<script src="../assets/js/app.js"></script>
+<script>
+const steps=[
+{pick:"A(5)+B(9)",newN:"AB(14)",rem:"C12,D13,E16,AB14,F45"},
+{pick:"C(12)+D(13)",newN:"CD(25)",rem:"E16,AB14,CD25,F45"},
+{pick:"AB(14)+E(16)",newN:"ABE(30)",rem:"CD25,ABE30,F45"},
+{pick:"CD(25)+ABE(30)",newN:"CDABE(55)",rem:"F45,CDABE55"},
+{pick:"F(45)+CDABE(55)",newN:"ROOT(100)",rem:"Done"}
+];
+let step=-1;
+const svg=document.getElementById('graphCanvas');
+function drawTree(idx){
+ const ns='http://www.w3.org/2000/svg';svg.innerHTML='';
+ const p=[[200,30],[100,100],[300,100],[50,180],[150,180],[250,180],[350,180]];
+ const lbs=["ROOT 100","F 45","CDABE 55","C 12","D 13","ABE 30","A 5","B 9","E 16"];
+ if(idx===4){
+  [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].forEach(e=>{
+   const l=document.createElementNS(ns,'line');
+   l.setAttribute('x1',p[e[0]][0]);l.setAttribute('y1',p[e[0]][1]);
+   l.setAttribute('x2',p[e[1]][0]);l.setAttribute('y2',p[e[1]][1]);
+   l.setAttribute('stroke','#1565c0');l.setAttribute('stroke-width','2');
+   svg.appendChild(l);
+  });
+  p.forEach((n,i)=>{
+   const g=document.createElementNS(ns,'g');const c=document.createElementNS(ns,'circle');
+   c.setAttribute('cx',n[0]);c.setAttribute('cy',n[1]);c.setAttribute('r','20');
+   c.setAttribute('fill','#e3f2fd');c.setAttribute('stroke','#1565c0');
+   g.appendChild(c);const t=document.createElementNS(ns,'text');
+   t.setAttribute('x',n[0]);t.setAttribute('y',n[1]+5);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','9');
+   t.textContent=lbs[i]||'?';g.appendChild(t);svg.appendChild(g);
+  });
+ }
+}
+function upd(){
+ const tb=document.getElementById('traceBody');tb.innerHTML='';
+ if(step>=0&&step<steps.length){
+  for(let i=0;i<=step;i++){
+   const s=steps[i];const r=document.createElement('tr');
+   r.innerHTML=`<td>${i+1}</td><td>${s.pick}</td><td>${s.newN}</td><td>${s.rem}</td>`;
+   tb.appendChild(r);
+  }
+  drawTree(step);
+ }
+}
+function nextStep(){if(step<steps.length-1){step++;upd();}}
+function resetSteps(){step=-1;upd();}
+function markComplete(k){localStorage.setItem(k,document.getElementById('completeCheck').checked);}
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('completeCheck').checked=localStorage.getItem('ch10_10.1')==='true';resetSteps();});
+</script>
+</body>
+</html>

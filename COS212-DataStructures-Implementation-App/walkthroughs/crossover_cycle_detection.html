@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cycle Detection – Crossover Walkthrough</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <style>
+        /* ── Shared styles ── */
+        .legend { display: flex; gap: 16px; justify-content: center; margin: 8px 0; font-size: 13px; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 5px; }
+        .legend-color { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #1565c0; }
+        .legend-color.unvisited { background: #e3f2fd; }
+        .legend-color.in-stack { background: #fff3cd; }
+        .legend-color.finished { background: #c8e6c9; }
+        .legend-color.cycle-edge { background: #ffcdd2; border-color: #c62828; }
+        .legend-color.parent { background: #e1bee7; border-color: #7b1fa2; }
+        .graph-wrap { text-align: center; }
+        .graph-wrap svg { max-width: 100%; height: auto; }
+        .step-info { text-align: center; margin: 8px 0; padding: 8px 12px; border-radius: 6px; font-size: 14px; min-height: 24px; line-height: 1.4; }
+        .step-info.active { background: #e3f2fd; }
+        .step-info.done { background: #ffeaa7; }
+        .step-info.cycle-found { background: #ffcdd2; font-weight: bold; }
+
+        .control-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+        .next-btn, .reset-btn, .toggle-cycle-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .next-btn { background: #1565c0; color: white; }
+        .next-btn:hover { background: #0d47a1; }
+        .reset-btn { background: #e9ecef; color: #495057; }
+        .reset-btn:hover { background: #dee2e6; }
+        .toggle-cycle-btn { background: #6c63ff; color: white; }
+        .toggle-cycle-btn:hover { background: #5a52e0; }
+        .toggle-cycle-btn.active { background: #c62828; }
+        .toggle-cycle-btn.active:hover { background: #b71c1c; }
+
+        .edge-type { font-weight: bold; }
+        .edge-type.tree { color: #1565c0; }
+        .edge-type.back { color: #c62828; }
+        .edge-type.forward { color: #e65100; }
+        .edge-type.cross { color: #6a1b9a; }
+        .edge-type.parent { color: #7b1fa2; }
+
+        .cycle-status { text-align: center; margin: 8px 0; font-size: 1rem; }
+        .cycle-status .yes { color: #c62828; font-weight: bold; }
+        .cycle-status .no { color: #2e7d32; font-weight: bold; }
+
+        .queue-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; margin: 0 1px; }
+        .queue-badge.active { background: #fff9c4; color: #f57f17; }
+
+        /* Tab styling */
+        .method-tabs { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+        .method-tab {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            background: #e9ecef;
+            color: #6c757d;
+            transition: all 0.2s;
+        }
+        .method-tab.active {
+            background: white;
+            color: #0d1b2a;
+            box-shadow: 0 -2px 6px rgba(0,0,0,.06);
+        }
+        .method-tab:hover:not(.active) { color: #0d1b2a; }
+        .method-panel { display: none; background: white; border-radius: 0 8px 8px 8px; padding: 16px; }
+        .method-panel.active { display: block; }
+
+        /* Scrollable panels */
+        .walkthrough-container.scroll-layout { align-items: flex-start; }
+        .simulation.scroll-panel, .step-table.scroll-panel {
+            max-height: 620px; overflow-y: auto; overflow-x: hidden;
+        }
+        .simulation.scroll-panel::-webkit-scrollbar, .step-table.scroll-panel::-webkit-scrollbar { width: 6px; }
+        .simulation.scroll-panel::-webkit-scrollbar-thumb, .step-table.scroll-panel::-webkit-scrollbar-thumb { background: #c0c6cc; border-radius: 4px; }
+
+        .method-description {
+            background: #f8f9fa;
+            border-left: 4px solid #6c63ff;
+            padding: 8px 14px;
+            margin-bottom: 10px;
+            border-radius: 0 8px 8px 0;
+            font-size: 13px;
+            color: #495057;
+            line-height: 1.5;
+        }
+        .method-description strong { color: #0d1b2a; }
+
+        .summary-box {
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 16px;
+            font-size: 13px;
+        }
+        .summary-box h4 { margin-bottom: 8px; color: #e65100; }
+
+        /* Kahn's specific */
+        .indegree-cell { font-family: monospace; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <header class="top-bar"><div class="logo">📘 COS212</div>
+        <nav><a href="../index.html">Home</a><a href="../chapters/chapter8.html">Ch8</a><a href="../chapters/chapter9.html">Ch9</a><a href="../chapters/chapter10.html">Ch10</a></nav>
+    </header>
+    <div class="breadcrumb"><a href="../index.html">Home</a> > <a href="../index.html#crossovers">Crossovers</a> > Cycle Detection</div>
+
+    <!-- Method Tabs -->
+    <div style="max-width:1200px; margin:16px auto 0; padding:0 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2 style="font-size:1.3rem;">🔄 Cycle Detection Methods</h2>
+            <div class="method-tabs">
+                <button class="method-tab active" data-method="directed">🔀 Directed Graph</button>
+                <button class="method-tab" data-method="undirected">🔗 Undirected Graph</button>
+                <button class="method-tab" data-method="kahn">📊 Kahn's (Directed)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 1: Directed Graph (DFS + Recursion Stack)                  -->
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <div class="method-panel active" id="panel-directed">
+        <div class="walkthrough-container scroll-layout" style="padding-top:0;">
+            <div class="simulation scroll-panel">
+                <h3 style="font-size:1.1rem; margin-bottom:4px;">🔀 Directed Graph: DFS + Recursion Stack</h3>
+                <div class="method-description">
+                    <strong>How it works:</strong> Track vertices on the current recursion stack.
+                    If we encounter a neighbor that is already <strong>in the stack</strong>, we found a <strong>back edge</strong> → cycle!
+                </div>
+                <div class="legend">
+                    <div class="legend-item"><span class="legend-color unvisited"></span> Unvisited</div>
+                    <div class="legend-item"><span class="legend-color in-stack"></span> In Stack (Gray)</div>
+                    <div class="legend-item"><span class="legend-color finished"></span> Finished (Black)</div>
+                    <div class="legend-item"><span class="legend-color cycle-edge"></span> Back Edge</div>
+                </div>
+                <p style="text-align:center; font-size:13px; color:#495057;">
+                    Same DAG as 9.4. Toggle to add <strong>5 → 0</strong> cycle edge.
+                </p>
+                <div class="control-row">
+                    <button id="toggleCycleBtn" class="toggle-cycle-btn" onclick="toggleCycleDirected()">➕ Add Cycle Edge (5→0)</button>
+                </div>
+                <div class="graph-wrap">
+                    <svg id="graphCanvasDirected" width="400" height="280"></svg>
+                </div>
+                <div id="stepInfoDirected" class="step-info">Press ▶ Next Step to begin</div>
+                <div class="control-row">
+                    <button onclick="nextStepDirected()" class="next-btn">▶ Next Step</button>
+                    <button onclick="resetStepsDirected()" class="reset-btn">🔄 Reset</button>
+                </div>
+                <div class="cycle-status">
+                    <strong>Cycle Detected?</strong> <span id="cycleStatusDirected" class="no">No</span>
+                </div>
+            </div>
+            <div class="step-table scroll-panel">
+                <h3 style="font-size:1.1rem; margin-bottom:4px;">📊 Recursion Trace</h3>
+                <table id="traceTableDirected">
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Vertex</th>
+                            <th>Action</th>
+                            <th>Edge Type</th>
+                            <th>Recursion Stack</th>
+                        </tr>
+                    </thead>
+                    <tbody id="traceBodyDirected"></tbody>
+                </table>
+                <div class="summary-box">
+                    <h4>🗝️ Key Insight</h4>
+                    <p>A <strong>back edge</strong> (to a vertex still on the recursion stack) means there's a cycle.
+                    Forward/cross edges go to already-finished vertices — no cycle from those.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 2: Undirected Graph (DFS + Parent Tracking)                 -->
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <div class="method-panel" id="panel-undirected">
+        <div class="walkthrough-container scroll-layout" style="padding-top:0;">
+            <div class="simulation scroll-panel">
+                <h3 style="font-size:1.1rem; margin-bottom:4px;">🔗 Undirected Graph: DFS + Parent Tracking</h3>
+                <div class="method-description">
+                    <strong>How it works:</strong> In DFS, if we encounter an already-visited neighbor that is <strong>not our parent</strong>,
+                    we found a cycle. (In undirected graphs, every edge is traversed both ways — so the parent is expected.)
+                </div>
+                <div class="legend">
+                    <div class="legend-item"><span class="legend-color unvisited"></span> Unvisited</div>
+                    <div class="legend-item"><span class="legend-color in-stack"></span> Current DFS Path</div>
+                    <div class="legend-item"><span class="legend-color finished"></span> Finished</div>
+                    <div class="legend-item"><span class="legend-color cycle-edge"></span> Cycle Edge!</div>
+                    <div class="legend-item"><span class="legend-color parent"></span> Parent Edge</div>
+                </div>
+                <p style="text-align:center; font-size:13px; color:#495057;">
+                    Undirected graph with 5 vertices. Toggle to add a cycle edge.
+                </p>
+                <div class="control-row">
+                    <button id="toggleCycleBtnUndirected" class="toggle-cycle-btn" onclick="toggleCycleUndirected()">➕ Add Cycle Edge (3→0)</button>
+                </div>
+                <div class="graph-wrap">
+                    <svg id="graphCanvasUndirected" width="400" height="240"></svg>
+                </div>
+                <div id="stepInfoUndirected" class="step-info">Press ▶ Next Step to begin</div>
+                <div class="control-row">
+                    <button onclick="nextStepUndirected()" class="next-btn">▶ Next Step</button>
+                    <button onclick="resetStepsUndirected()" class="reset-btn">🔄 Reset</button>
+                </div>
+                <div class="cycle-status">
+                    <strong>Cycle Detected?</strong> <span id="cycleStatusUndirected" class="no">No</span>
+                </div>
+            </div>
+            <div class="step-table scroll-panel">
+                <h3 style="font-size:1.1rem; margin-bottom:4px;">📊 DFS + Parent Trace</h3>
+                <table id="traceTableUndirected">
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Vertex</th>
+                            <th>Action</th>
+                            <th>Neighbor</th>
+                            <th>Edge Type</th>
+                            <th>Parent</th>
+                        </tr>
+                    </thead>
+                    <tbody id="traceBodyUndirected"></tbody>
+                </table>
+                <div class="summary-box">
+                    <h4>🗝️ Key Insight</h4>
+                    <p>In undirected graphs, the edge to your <strong>parent</strong> is always expected (you came from there).
+                    Any other visited neighbor = <strong>cycle!</strong> This also works as: <strong>Union-Find</strong> (if two vertices
+                    are already in the same set before adding an edge → cycle).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 3: Kahn's Algorithm (Indegree-based, Directed)              -->
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <div class="method-panel" id="panel-kahn">
+        <div class="walkthrough-container scroll-layout" style="padding-top:0;">
+            <div class="simulation scroll-panel">
+                <h3 style="font-size:1.1rem; margin-bottom:4px;">📊 Kahn's Algorithm: Indegree-based Cycle Detection</h3>
+                <div class="method-description">
+                    <strong>How it works:</strong> Process vertices with indegree 0. If the number of processed vertices
+                    is <strong>less than</strong> the total vertices → there's a cycle! (Vertices in a cycle never reach indegree 0.)
+                </div>
+                <div class="legend">
+                    <div class="legend-item"><span class="legend-color unvisited"></span> Unvisited</div>
+                    <div class="legend-item"><span class="legend-color in-stack"></span> In Queue (indeg=0)</div>
+                    <div class="legend-item"><span class="legend-color finished"></span> Processed</div>
+                    <div class="legend-item"><span class="legend-color cycle-edge"></span> In Cycle (never processed)</div>
+                </div>
+                <p style="text-align:center; font-size:13px; color:#495057;">
+                    Same directed graph as Tab 1. Toggle to add a cycle edge.
+                </p>
+                <div class="control-row">
+                    <button id="toggleCycleBtnKahn" class="toggle-cycle-btn" onclick="toggleCycleKahn()">➕ Add Cycle Edge (5→0)</button>
+                </div>
+                <div class="graph-wrap">
+                    <svg id="graphCanvasKahn" width="400" height="280"></svg>
+                </div>
+                <div id="stepInfoKahn" class="step-info">Press ▶ Next Step to begin</div>
+                <div class="control-row">
+                    <button onclick="nextStepKahn()" class="next-btn">▶ Next Step</button>
+                    <button onclick="resetStepsKahn()" class="reset-btn">🔄 Reset</button>
+                </div>
+                <div class="cycle-status">
+                    <strong>Cycle Detected?</strong>
+                    <span id="cycleStatusKahn" class="no">No</span>
+                    &nbsp;|&nbsp; <strong>Processed:</strong> <span id="processedCountKahn">0</span>/6
+                </div>
+            </div>
+            <div class="step-table scroll-panel">
+                <h3 style="font-size:1.1rem; margin-bottom:4px;">📊 Kahn's Algorithm Trace</h3>
+                <table id="traceTableKahn">
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Dequeue</th>
+                            <th>Queue</th>
+                            <th>Indegrees</th>
+                            <th>Processed Order</th>
+                        </tr>
+                    </thead>
+                    <tbody id="traceBodyKahn"></tbody>
+                </table>
+                <div class="summary-box">
+                    <h4>🗝️ Key Insight</h4>
+                    <p>Kahn's algorithm is great for <strong>directed</strong> graphs only. If some vertices never reach indegree 0,
+                    they must be part of a cycle. The <strong>order of remaining vertices</strong> shows you which vertices
+                    form the cycle!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="walkthrough-footer">
+        <label><input type="checkbox" id="completeCheck" onchange="markComplete('crossover_cycle_detection')"/> Mark completed</label>
+        <div class="nav-links">
+            <a href="9.4_topological_sort.html">← Back to Topo Sort</a>
+            <a href="../index.html">Home →</a>
+        </div>
+    </footer>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════════════
+        //  TAB SWITCHING
+        // ═══════════════════════════════════════════════════════════════════
+        document.querySelectorAll('.method-tab').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.method-tab').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.method-panel').forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('panel-' + this.dataset.method).classList.add('active');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  DRAWING HELPER (shared)
+        // ═══════════════════════════════════════════════════════════════════
+        function drawGraphSVG(svgId, nodePositions, edgeList, colorMap, highlightEdges, specialMap) {
+            const svg = document.getElementById(svgId);
+            if (!svg) return;
+            svg.innerHTML = '';
+            const ns = 'http://www.w3.org/2000/svg';
+
+            const defs = document.createElementNS(ns, 'defs');
+            const marker = document.createElementNS(ns, 'marker');
+            marker.setAttribute('id', 'arrow_' + svgId);
+            marker.setAttribute('markerWidth', '10');
+            marker.setAttribute('markerHeight', '7');
+            marker.setAttribute('refX', '20');
+            marker.setAttribute('refY', '3.5');
+            marker.setAttribute('orient', 'auto');
+            const poly = document.createElementNS(ns, 'polygon');
+            poly.setAttribute('points', '0 0, 10 3.5, 0 7');
+            poly.setAttribute('fill', '#1565c0');
+            marker.appendChild(poly);
+            defs.appendChild(marker);
+
+            const markerRed = document.createElementNS(ns, 'marker');
+            markerRed.setAttribute('id', 'arrow_red_' + svgId);
+            markerRed.setAttribute('markerWidth', '10');
+            markerRed.setAttribute('markerHeight', '7');
+            markerRed.setAttribute('refX', '20');
+            markerRed.setAttribute('refY', '3.5');
+            markerRed.setAttribute('orient', 'auto');
+            const polyR = document.createElementNS(ns, 'polygon');
+            polyR.setAttribute('points', '0 0, 10 3.5, 0 7');
+            polyR.setAttribute('fill', '#c62828');
+            markerRed.appendChild(polyR);
+            defs.appendChild(markerRed);
+
+            const markerPurple = document.createElementNS(ns, 'marker');
+            markerPurple.setAttribute('id', 'arrow_purple_' + svgId);
+            markerPurple.setAttribute('markerWidth', '10');
+            markerPurple.setAttribute('markerHeight', '7');
+            markerPurple.setAttribute('refX', '20');
+            markerPurple.setAttribute('refY', '3.5');
+            markerPurple.setAttribute('orient', 'auto');
+            const polyP = document.createElementNS(ns, 'polygon');
+            polyP.setAttribute('points', '0 0, 10 3.5, 0 7');
+            polyP.setAttribute('fill', '#7b1fa2');
+            markerPurple.appendChild(polyP);
+            defs.appendChild(markerPurple);
+
+            svg.appendChild(defs);
+
+            const isUndirected = !edgeList.some(e => e.directed === undefined) && edgeList.length > 0 && edgeList[0].directed === false;
+            // Actually undirected edges won't have arrows, so we handle specially
+
+            edgeList.forEach(e => {
+                const [u, v] = e;
+                const x1 = nodePositions[u][0], y1 = nodePositions[u][1];
+                const x2 = nodePositions[v][0], y2 = nodePositions[v][1];
+                const dx = x2 - x1, dy = y2 - y1;
+                const d = Math.sqrt(dx*dx + dy*dy) || 1;
+                const r = 20;
+                const sx = x1 + dx * r / d;
+                const sy = y1 + dy * r / d;
+                const ex = x2 - dx * r / d;
+                const ey = y2 - dy * r / d;
+
+                const line = document.createElementNS(ns, 'line');
+                line.setAttribute('x1', sx); line.setAttribute('y1', sy);
+                line.setAttribute('x2', ex); line.setAttribute('y2', ey);
+
+                // Determine color
+                let isHighlighted = false;
+                let isParentEdge = false;
+                if (highlightEdges) {
+                    for (const he of highlightEdges) {
+                        if ((he[0] === u && he[1] === v) || (isUndirected && he[0] === v && he[1] === u)) {
+                            if (he.length > 2 && he[2] === 'parent') isParentEdge = true;
+                            else isHighlighted = true;
+                        }
+                    }
+                }
+
+                if (isParentEdge) {
+                    line.setAttribute('stroke', '#7b1fa2');
+                    line.setAttribute('stroke-width', '2');
+                    line.setAttribute('stroke-dasharray', '5,3');
+                    if (e.directed !== false) line.setAttribute('marker-end', 'url(#arrow_purple_' + svgId + ')');
+                } else if (isHighlighted) {
+                    line.setAttribute('stroke', '#c62828');
+                    line.setAttribute('stroke-width', '3');
+                    if (e.directed !== false) line.setAttribute('marker-end', 'url(#arrow_red_' + svgId + ')');
+                } else {
+                    line.setAttribute('stroke', '#1565c0');
+                    line.setAttribute('stroke-width', '2');
+                    if (e.directed !== false) line.setAttribute('marker-end', 'url(#arrow_' + svgId + ')');
+                }
+                svg.appendChild(line);
+
+                // For undirected, add another line going the other way? No, just mark it specially.
+            });
+
+            nodePositions.forEach((n, i) => {
+                const g = document.createElementNS(ns, 'g');
+                const circle = document.createElementNS(ns, 'circle');
+                circle.setAttribute('cx', n[0]); circle.setAttribute('cy', n[1]);
+                circle.setAttribute('r', '20');
+                let fill = '#e3f2fd';
+                let stroke = '#1565c0';
+                let strokeW = '2';
+                if (colorMap) {
+                    if (colorMap[i] === 'finished') { fill = '#c8e6c9'; }
+                    else if (colorMap[i] === 'stack') { fill = '#fff3cd'; }
+                    else if (colorMap[i] === 'cycle') { fill = '#ffcdd2'; stroke = '#c62828'; strokeW = '3'; }
+                    else if (colorMap[i] === 'start') { fill = '#bbdefb'; strokeW = '3'; }
+                    else if (colorMap[i] === 'parent') { fill = '#e1bee7'; stroke = '#7b1fa2'; }
+                }
+                circle.setAttribute('fill', fill);
+                circle.setAttribute('stroke', stroke);
+                circle.setAttribute('stroke-width', strokeW);
+                g.appendChild(circle);
+
+                const text = document.createElementNS(ns, 'text');
+                text.setAttribute('x', n[0]); text.setAttribute('y', n[1] + 5);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('font-size', '14');
+                text.setAttribute('font-weight', 'bold');
+                text.textContent = specialMap && specialMap[i] !== undefined ? specialMap[i] : i;
+                g.appendChild(text);
+
+                svg.appendChild(g);
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  TAB 1: DIRECTED GRAPH - DFS + Recursion Stack
+        // ═══════════════════════════════════════════════════════════════════
+        const NUM_V_DIR = 6;
+        const dirNodes = [[200,20],[80,110],[320,110],[40,210],[200,190],[200,260]];
+        const dirBaseEdges = [[0,1],[0,2],[1,3],[1,4],[2,4],[3,5],[4,5]];
+        let dirEdges = [...dirBaseEdges];
+        let dirHasCycle = false;
+
+        const dirSteps = [];
+        let dirStep = -1;
+        let dirCycleFound = false;
+
+        function buildDirSteps() {
+            dirSteps.length = 0;
+            dirCycleFound = false;
+            const visited = new Array(NUM_V_DIR).fill(false);
+            const inStack = new Array(NUM_V_DIR).fill(false);
+            const recursionStack = [];
+            let time = 0;
+
+            function record(v, action, edgeType) {
+                dirSteps.push({ v, action, edgeType, stack: [...recursionStack], time: ++time });
+                if (edgeType === 'back') dirCycleFound = true;
+            }
+
+            function dfs(v) {
+                visited[v] = true;
+                inStack[v] = true;
+                recursionStack.push(v);
+                record(v, "Visit", null);
+
+                const neighbors = dirEdges.filter(e => e[0] === v).map(e => e[1]).sort((a,b)=>a-b);
+                for (const w of neighbors) {
+                    let edgeType;
+                    if (!visited[w]) {
+                        edgeType = 'tree';
+                        record(v, "Explore → " + w, edgeType);
+                        dfs(w);
+                    } else if (inStack[w]) {
+                        edgeType = 'back';
+                        record(v, "⚠️ Back! → " + w, edgeType);
+                    } else {
+                        edgeType = 'forward/cross';
+                        record(v, "→ " + w + " (finished)", edgeType);
+                    }
+                }
+
+                inStack[v] = false;
+                recursionStack.pop();
+                record(v, "Finish", null);
+            }
+
+            for (let i = 0; i < NUM_V_DIR; i++) if (!visited[i]) dfs(i);
+        }
+
+        buildDirSteps();
+
+        function toggleCycleDirected() {
+            const btn = document.getElementById('toggleCycleBtn');
+            if (!dirHasCycle) {
+                dirEdges = [...dirBaseEdges, [5,0]];
+                dirHasCycle = true;
+                btn.textContent = '❌ Remove Cycle Edge (5→0)';
+                btn.classList.add('active');
+            } else {
+                dirEdges = [...dirBaseEdges];
+                dirHasCycle = false;
+                btn.textContent = '➕ Add Cycle Edge (5→0)';
+                btn.classList.remove('active');
+            }
+            buildDirSteps();
+            resetStepsDirected();
+        }
+
+        function updateDirected() {
+            const tbody = document.getElementById('traceBodyDirected');
+            const infoEl = document.getElementById('stepInfoDirected');
+            const statusEl = document.getElementById('cycleStatusDirected');
+            tbody.innerHTML = '';
+
+            if (dirStep >= 0 && dirStep < dirSteps.length) {
+                const s = dirSteps[dirStep];
+                if (s.edgeType === 'back') {
+                    infoEl.textContent = `🚨 CYCLE! Edge ${s.v} → ${parseInt(s.action.match(/→\s*(\d+)/)?.[1] || '?')} is a BACK EDGE!`;
+                    infoEl.className = 'step-info cycle-found';
+                    statusEl.textContent = 'YES! 🚨';
+                    statusEl.className = 'yes';
+                } else {
+                    infoEl.textContent = `Step ${s.time}: ${s.action}`;
+                    infoEl.className = s.action === 'Finish' ? 'step-info done' : 'step-info active';
+                    statusEl.textContent = dirCycleFound ? 'YES (earlier)' : 'No';
+                    statusEl.className = dirCycleFound ? 'yes' : 'no';
+                }
+
+                // Highlight current back edges
+                const highlightEdges = [];
+                for (let i = 0; i <= dirStep; i++) {
+                    const st = dirSteps[i];
+                    if (st.edgeType === 'back') {
+                        const match = st.action.match(/→\s*(\d+)/);
+                        if (match) highlightEdges.push([st.v, parseInt(match[1])]);
+                    }
+                }
+
+                for (let i = 0; i <= dirStep; i++) {
+                    const st = dirSteps[i];
+                    const row = document.createElement('tr');
+                    if (i === dirStep) row.style.background = '#e3f2fd';
+                    if (st.edgeType === 'back') row.style.background = '#ffcdd2';
+
+                    const stackStr = st.stack.length > 0 ? `[${st.stack.join(', ')}]` : '[]';
+                    let edgeHtml = '';
+                    if (st.edgeType === 'tree') edgeHtml = '<span class="edge-type tree">🌲 Tree</span>';
+                    else if (st.edgeType === 'back') edgeHtml = '<span class="edge-type back">🔴 Back</span>';
+                    else if (st.edgeType === 'forward/cross') edgeHtml = '<span class="edge-type forward">Forward/Cross</span>';
+                    else edgeHtml = '—';
+
+                    row.innerHTML = `
+                        <td>${st.time}</td>
+                        <td><strong>${st.v}</strong></td>
+                        <td>${st.action}</td>
+                        <td>${edgeHtml}</td>
+                        <td><span class="queue-badge ${st.stack.length > 0 ? 'active' : ''}">${stackStr}</span></td>
+                    `;
+                    tbody.appendChild(row);
+                }
+
+                // Color map for graph
+                const colorMap = {};
+                const latest = dirSteps[dirStep];
+                for (let i = 0; i < NUM_V_DIR; i++) {
+                    if (latest.stack.includes(i)) colorMap[i] = 'stack';
+                    else if (dirSteps.slice(0, dirStep+1).some(s => s.v === i && s.action === 'Finish')) colorMap[i] = 'finished';
+                }
+                // Mark vertices that are part of a back edge
+                for (const he of highlightEdges) {
+                    colorMap[he[0]] = 'cycle';
+                    colorMap[he[1]] = 'cycle';
+                }
+                drawGraphSVG('graphCanvasDirected', dirNodes, dirEdges, colorMap, highlightEdges);
+            } else {
+                infoEl.textContent = 'Press ▶ Next Step to begin';
+                infoEl.className = 'step-info';
+                statusEl.textContent = 'No'; statusEl.className = 'no';
+                drawGraphSVG('graphCanvasDirected', dirNodes, dirEdges, {}, []);
+            }
+        }
+
+        function nextStepDirected() { if (dirStep < dirSteps.length - 1) { dirStep++; updateDirected(); } }
+        function resetStepsDirected() { dirStep = -1; updateDirected(); }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  TAB 2: UNDIRECTED GRAPH - DFS + Parent Tracking
+        // ═══════════════════════════════════════════════════════════════════
+        const NUM_V_UNDIR = 5;
+        const undirNodes = [[200,20],[80,140],[320,140],[50,240],[350,240]];
+        const undirBaseEdges = [[0,1],[0,2],[1,3],[2,4],[3,4]];
+        let undirEdges = [...undirBaseEdges];
+        let undirHasCycle = false;
+
+        const undirSteps = [];
+        let undirStep = -1;
+        let undirCycleFound = false;
+
+        function buildUndirSteps() {
+            undirSteps.length = 0;
+            undirCycleFound = false;
+            const visited = new Array(NUM_V_UNDIR).fill(false);
+            const inStack = new Array(NUM_V_UNDIR).fill(false);
+            const parent = new Array(NUM_V_UNDIR).fill(-1);
+            const recursionStack = [];
+            let time = 0;
+
+            function record(v, action, neighbor, edgeType, parentV) {
+                undirSteps.push({ v, action, neighbor, edgeType, parent: parentV, stack: [...recursionStack], time: ++time });
+                if (edgeType === 'cycle') undirCycleFound = true;
+            }
+
+            function dfs(v, p) {
+                visited[v] = true;
+                inStack[v] = true;
+                recursionStack.push(v);
+                parent[v] = p;
+                record(v, "Visit", null, null, p);
+
+                // Get neighbors (alphabetical)
+                const neighbors = [];
+                for (let i = 0; i < NUM_V_UNDIR; i++) {
+                    if (undirEdges.some(e => (e[0]===v && e[1]===i) || (e[0]===i && e[1]===v))) neighbors.push(i);
+                }
+                neighbors.sort((a,b)=>a-b);
+
+                for (const w of neighbors) {
+                    let edgeType;
+                    if (!visited[w]) {
+                        edgeType = 'tree';
+                        record(v, "Explore → " + w, w, edgeType, p);
+                        dfs(w, v);
+                    } else if (w !== p) {
+                        if (inStack[w]) {
+                            edgeType = 'cycle';
+                            record(v, "⚠️ Cycle! " + w + " visited & NOT parent", w, edgeType, p);
+                        } else {
+                            edgeType = 'cross';
+                            record(v, "→ " + w + " (already finished)", w, edgeType, p);
+                        }
+                    } else {
+                        edgeType = 'parent';
+                        record(v, "→ " + w + " (parent, skip)", w, edgeType, p);
+                    }
+                }
+
+                inStack[v] = false;
+                recursionStack.pop();
+                record(v, "Finish", null, null, parent[v]);
+            }
+
+            for (let i = 0; i < NUM_V_UNDIR; i++) if (!visited[i]) dfs(i, -1);
+        }
+
+        buildUndirSteps();
+
+        function toggleCycleUndirected() {
+            const btn = document.getElementById('toggleCycleBtnUndirected');
+            if (!undirHasCycle) {
+                undirEdges = [...undirBaseEdges, [3,0]];
+                undirHasCycle = true;
+                btn.textContent = '❌ Remove Cycle Edge (3→0)';
+                btn.classList.add('active');
+            } else {
+                undirEdges = [...undirBaseEdges];
+                undirHasCycle = false;
+                btn.textContent = '➕ Add Cycle Edge (3→0)';
+                btn.classList.remove('active');
+            }
+            buildUndirSteps();
+            resetStepsUndirected();
+        }
+
+        function updateUndirected() {
+            const tbody = document.getElementById('traceBodyUndirected');
+            const infoEl = document.getElementById('stepInfoUndirected');
+            const statusEl = document.getElementById('cycleStatusUndirected');
+            tbody.innerHTML = '';
+
+            if (undirStep >= 0 && undirStep < undirSteps.length) {
+                const s = undirSteps[undirStep];
+                if (s.edgeType === 'cycle') {
+                    infoEl.textContent = `🚨 CYCLE! Vertex ${s.neighbor} is visited AND is NOT the parent (${s.parent})!`;
+                    infoEl.className = 'step-info cycle-found';
+                    statusEl.textContent = 'YES! 🚨';
+                    statusEl.className = 'yes';
+                } else {
+                    infoEl.textContent = `Step ${s.time}: ${s.action}`;
+                    infoEl.className = s.action === 'Finish' ? 'step-info done' : 'step-info active';
+                    statusEl.textContent = undirCycleFound ? 'YES (earlier)' : 'No';
+                    statusEl.className = undirCycleFound ? 'yes' : 'no';
+                }
+
+                // Highlight edges
+                const highlightEdges = [];
+                for (let i = 0; i <= undirStep; i++) {
+                    const st = undirSteps[i];
+                    if (st.edgeType === 'cycle' && st.neighbor !== null) {
+                        highlightEdges.push([st.v, st.neighbor]);
+                    }
+                    if (st.edgeType === 'parent' && st.neighbor !== null) {
+                        highlightEdges.push([st.v, st.neighbor, 'parent']);
+                    }
+                }
+
+                for (let i = 0; i <= undirStep; i++) {
+                    const st = undirSteps[i];
+                    const row = document.createElement('tr');
+                    if (i === undirStep) row.style.background = '#e3f2fd';
+                    if (st.edgeType === 'cycle') row.style.background = '#ffcdd2';
+                    if (st.edgeType === 'parent') row.style.background = '#f3e5f5';
+
+                    let edgeHtml = '';
+                    if (st.edgeType === 'tree') edgeHtml = '<span class="edge-type tree">🌲 Tree</span>';
+                    else if (st.edgeType === 'cycle') edgeHtml = '<span class="edge-type back">🔴 Cycle!</span>';
+                    else if (st.edgeType === 'parent') edgeHtml = '<span class="edge-type parent">🟣 Parent</span>';
+                    else if (st.edgeType === 'cross') edgeHtml = '<span class="edge-type forward">Cross</span>';
+                    else edgeHtml = '—';
+
+                    const parentStr = st.parent >= 0 ? st.parent : '—';
+
+                    row.innerHTML = `
+                        <td>${st.time}</td>
+                        <td><strong>${st.v}</strong></td>
+                        <td>${st.action}</td>
+                        <td>${st.neighbor !== null ? st.neighbor : '—'}</td>
+                        <td>${edgeHtml}</td>
+                        <td>${parentStr}</td>
+                    `;
+                    tbody.appendChild(row);
+                }
+
+                // Color map
+                const colorMap = {};
+                const latest = undirSteps[undirStep];
+                for (let i = 0; i < NUM_V_UNDIR; i++) {
+                    if (latest.stack.includes(i)) colorMap[i] = 'stack';
+                    else if (undirSteps.slice(0, undirStep+1).some(s => s.v === i && s.action === 'Finish')) colorMap[i] = 'finished';
+                }
+                for (const he of highlightEdges) {
+                    if (he.length === 2) { colorMap[he[0]] = 'cycle'; colorMap[he[1]] = 'cycle'; }
+                }
+                // Mark parent
+                if (latest.parent >= 0 && latest.parent < NUM_V_UNDIR) {
+                    colorMap[latest.parent] = 'parent';
+                }
+                drawGraphSVG('graphCanvasUndirected', undirNodes, undirEdges.map(e => ({...e, directed: false})), colorMap, highlightEdges, {});
+            } else {
+                infoEl.textContent = 'Press ▶ Next Step to begin';
+                infoEl.className = 'step-info';
+                statusEl.textContent = 'No'; statusEl.className = 'no';
+                drawGraphSVG('graphCanvasUndirected', undirNodes, undirEdges.map(e => ({...e, directed: false})), {}, []);
+            }
+        }
+
+        function nextStepUndirected() { if (undirStep < undirSteps.length - 1) { undirStep++; updateUndirected(); } }
+        function resetStepsUndirected() { undirStep = -1; updateUndirected(); }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  TAB 3: KAHN'S ALGORITHM (Indegree-based)
+        // ═══════════════════════════════════════════════════════════════════
+        const NUM_V_KAHN = 6;
+        const kahnNodes = [[200,20],[80,110],[320,110],[40,210],[200,190],[200,260]];
+        const kahnBaseEdges = [[0,1],[0,2],[1,3],[1,4],[2,4],[3,5],[4,5]];
+        let kahnEdges = [...kahnBaseEdges];
+        let kahnHasCycle = false;
+
+        const kahnSteps = [];
+        let kahnStep = -1;
+        let kahnCycleFound = false;
+
+        function buildKahnSteps() {
+            kahnSteps.length = 0;
+            kahnCycleFound = false;
+            const indeg = new Array(NUM_V_KAHN).fill(0);
+            for (const [u,v] of kahnEdges) indeg[v]++;
+            let queue = [];
+            for (let i = 0; i < NUM_V_KAHN; i++) if (indeg[i] === 0) queue.push(i);
+            let order = [];
+
+            kahnSteps.push({
+                vertex: '—',
+                queue: [...queue],
+                indegrees: [...indeg],
+                order: [...order],
+                processed: order.length
+            });
+
+            while (queue.length > 0) {
+                const v = queue.shift();
+                order.push(v);
+                indeg[v] = -1;
+                for (const [u,w] of kahnEdges) {
+                    if (u === v) {
+                        indeg[w]--;
+                        if (indeg[w] === 0) queue.push(w);
+                    }
+                }
+                kahnSteps.push({
+                    vertex: v,
+                    queue: [...queue],
+                    indegrees: [...indeg],
+                    order: [...order],
+                    processed: order.length
+                });
+            }
+
+            // After processing, if order length < total vertices, there's a cycle
+            if (order.length < NUM_V_KAHN) kahnCycleFound = true;
+        }
+
+        buildKahnSteps();
+
+        function toggleCycleKahn() {
+            const btn = document.getElementById('toggleCycleBtnKahn');
+            if (!kahnHasCycle) {
+                kahnEdges = [...kahnBaseEdges, [5,0]];
+                kahnHasCycle = true;
+                btn.textContent = '❌ Remove Cycle Edge (5→0)';
+                btn.classList.add('active');
+            } else {
+                kahnEdges = [...kahnBaseEdges];
+                kahnHasCycle = false;
+                btn.textContent = '➕ Add Cycle Edge (5→0)';
+                btn.classList.remove('active');
+            }
+            buildKahnSteps();
+            resetStepsKahn();
+        }
+
+        function updateKahn() {
+            const tbody = document.getElementById('traceBodyKahn');
+            const infoEl = document.getElementById('stepInfoKahn');
+            const statusEl = document.getElementById('cycleStatusKahn');
+            const countEl = document.getElementById('processedCountKahn');
+            tbody.innerHTML = '';
+
+            if (kahnStep >= 0 && kahnStep < kahnSteps.length) {
+                const s = kahnSteps[kahnStep];
+
+                if (kahnStep === 0) {
+                    infoEl.textContent = '✅ Initialized. Vertices with indegree 0: [' + s.queue.join(', ') + ']';
+                    infoEl.className = 'step-info active';
+                } else {
+                    const remaining = NUM_V_KAHN - s.processed;
+                    if (remaining > 0 && kahnCycleFound) {
+                        infoEl.textContent = `⚠️ Only ${s.processed}/${NUM_V_KAHN} processed. ${remaining} vertices remain → CYCLE!`;
+                        infoEl.className = 'step-info cycle-found';
+                    } else {
+                        infoEl.textContent = `Dequeued ${s.vertex}. Processed ${s.processed}/${NUM_V_KAHN}. Queue: [${s.queue.join(', ')}]`;
+                        infoEl.className = s.queue.length > 0 ? 'step-info done' : 'step-info active';
+                    }
+                }
+
+                statusEl.textContent = kahnCycleFound ? 'YES! 🚨' : 'No';
+                statusEl.className = kahnCycleFound ? 'yes' : 'no';
+                countEl.textContent = s.processed;
+
+                for (let i = 0; i <= kahnStep; i++) {
+                    const st = kahnSteps[i];
+                    const row = document.createElement('tr');
+                    if (i === kahnStep && i > 0) row.style.background = '#e3f2fd';
+                    if (i === 0) row.style.background = '#f5f5f5';
+                    if (kahnCycleFound && i === kahnStep && kahnStep > 0) row.style.background = '#ffcdd2';
+
+                    const queueStr = st.queue.length > 0 ? '[' + st.queue.join(', ') + ']' : '[]';
+                    const indegStr = '[' + st.indegrees.map(v => v < 0 ? '✓' : v).join(',') + ']';
+                    const orderStr = st.order.length > 0 ? '[' + st.order.join(', ') + ']' : '[]';
+
+                    row.innerHTML = `
+                        <td>${i}</td>
+                        <td><strong>${st.vertex}</strong></td>
+                        <td><span class="queue-badge ${st.queue.length > 0 ? 'active' : ''}">${queueStr}</span></td>
+                        <td class="indegree-cell">${indegStr}</td>
+                        <td>${orderStr}</td>
+                    `;
+                    tbody.appendChild(row);
+                }
+
+                // Color map for graph
+                const colorMap = {};
+                const processedVertices = s.order;
+                const queueVertices = s.queue;
+                for (let i = 0; i < NUM_V_KAHN; i++) {
+                    if (processedVertices.includes(i)) colorMap[i] = 'finished';
+                    else if (queueVertices.includes(i)) colorMap[i] = 'stack';
+                }
+                // Mark unprocessed vertices as cycle if cycle found
+                if (kahnCycleFound) {
+                    for (let i = 0; i < NUM_V_KAHN; i++) {
+                        if (!processedVertices.includes(i) && !queueVertices.includes(i)) {
+                            colorMap[i] = 'cycle';
+                        }
+                    }
+                }
+                drawGraphSVG('graphCanvasKahn', kahnNodes, kahnEdges, colorMap, []);
+            } else {
+                infoEl.textContent = 'Press ▶ Next Step to begin';
+                infoEl.className = 'step-info';
+                statusEl.textContent = 'No'; statusEl.className = 'no';
+                countEl.textContent = '0';
+                drawGraphSVG('graphCanvasKahn', kahnNodes, kahnEdges, {}, []);
+            }
+        }
+
+        function nextStepKahn() { if (kahnStep < kahnSteps.length - 1) { kahnStep++; updateKahn(); } }
+        function resetStepsKahn() { kahnStep = -1; updateKahn(); }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  INIT
+        // ═══════════════════════════════════════════════════════════════════
+        function markComplete(key) {
+            localStorage.setItem(key, document.getElementById('completeCheck').checked);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('completeCheck').checked = localStorage.getItem('crossover_cycle_detection') === 'true';
+            resetStepsDirected();
+            resetStepsUndirected();
+            resetStepsKahn();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chapter 9 – Graphs | COS212</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <header class="top-bar">
+        <div class="logo">📘 COS212</div>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="chapter8.html">Ch8</a>
+            <a href="chapter9.html">Ch9</a>
+            <a href="chapter10.html">Ch10</a>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="../index.html">Home</a> > Chapter 9 – Graphs
+    </div>
+
+    <div class="chapter-layout">
+        <aside class="sidebar">
+            <h3>📋 Checklist</h3>
+            <ul>
+                <li><a href="#definitions">Definitions</a></li>
+                <li><a href="#9.1">9.1 Graph Basics</a></li>
+                <li><a href="#9.2">9.2 DFS Traversal</a></li>
+                <li><a href="#9.3">9.3 BFS Traversal</a></li>
+                <li><a href="#9.4">9.4 Topological Sort</a></li>
+                <li><a href="#9.5">9.5 Unweighted Shortest Path</a></li>
+                <li><a href="#9.6">9.6 Dijkstra's Algorithm</a></li>
+                <li><a href="#9.7">9.7 Biconnectivity</a></li>
+                <li><a href="#9.8">9.8 Strongly Connected Components</a></li>
+                <li><a href="#9.9">9.9 Prim's MST</a></li>
+                <li><a href="#9.10">9.10 Kruskal's MST</a></li>
+            </ul>
+            <div class="progress-box">
+                <span>Progress: <strong id="ch9Progress">0</strong> / 10</span>
+                <div class="progress-bar"><div id="ch9Bar" style="width:0%"></div></div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <h1>Chapter 9 – Graphs</h1>
+
+            <details class="definitions" id="definitions">
+                <summary>📖 Important Definitions</summary>
+                <ul>
+                    <li><strong>Graph G = (V, E)</strong> – vertices and edges.</li>
+                    <li><strong>Directed / Undirected</strong> – edges have direction or not.</li>
+                    <li><strong>Weighted Graph</strong> – edges have associated costs.</li>
+                    <li><strong>Adjacency List / Matrix</strong> – common representations.</li>
+                    <li><strong>DFS (Depth-First Search)</strong> – explore as far as possible before backtracking.</li>
+                    <li><strong>BFS (Breadth-First Search)</strong> – explore all neighbors at current depth first.</li>
+                    <li><strong>Topological Sort</strong> – linear ordering of a DAG respecting edge direction.</li>
+                    <li><strong>Spanning Tree / MST</strong> – tree connecting all vertices with minimum total weight.</li>
+                    <li><strong>Articulation Point</strong> – vertex whose removal disconnects the graph.</li>
+                    <li><strong>Strongly Connected Component (SCC)</strong> – maximal set where every vertex is reachable from every other.</li>
+                </ul>
+            </details>
+
+            <section class="topic" id="9.1" data-topic="9.1">
+                <h2>9.1 Graph Basics</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> A graph is a set of points (vertices) connected by lines (edges). They can be directed, undirected, or weighted.</div>
+                <div class="worked-example"><strong>📝 Worked Example</strong><p>Draw an undirected graph with vertices {A,B,C} and edges A-B, B-C, A-C. Then draw a directed version.</p></div>
+                <a class="walkthrough-btn" href="../walkthroughs/9.1_graph_basics.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="9.2" data-topic="9.2">
+                <h2>9.2 DFS Traversal</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Start at a vertex, go deep along one path until stuck, then backtrack.</div>
+                <div class="worked-example"><strong>📝 Worked Example</strong><p>Trace DFS on a graph starting at vertex 0. Show stack, visited order, spanning tree.</p></div>
+                <a class="walkthrough-btn" href="../walkthroughs/9.2_dfs_traversal.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="9.3" data-topic="9.3">
+                <h2>9.3 BFS Traversal</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Explore all neighbors at the current depth before moving deeper.</div>
+                <div class="worked-example"><strong>📝 Worked Example</strong><p>Trace BFS on a graph showing queue, visited order, and BFS tree.</p></div>
+                <a class="walkthrough-btn" href="../walkthroughs/9.3_bfs_traversal.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="9.4" data-topic="9.4">
+                <h2>9.4 Topological Sort</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Order tasks so that prerequisites come first. Only possible for DAGs.</div>
+                <div class="worked-example"><strong>📝 Worked Example</strong><p>Given a DAG, produce a valid topological ordering.</p></div>
+                <a class="walkthrough-btn" href="../walkthroughs/9.4_topological_sort.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="9.5" data-topic="9.5">
+                <h2>9.5 Unweighted Shortest Path (BFS)</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Use BFS to find the minimum number of edges from source to all vertices.</div>
+                <div class="worked-example"><strong>📝 Worked Example</strong><p>Run BFS from vertex 0 to compute distances and predecessors.</p></div>
+                <a class="walkthrough-btn" href="../walkthroughs/9.5_unweighted_shortest_path.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="9.6" data-topic="9.6">
+                <h2>9.6 Dijkstra's Algorithm (Weighted SP)</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> For non-negative weights, always expand the nearest unvisited vertex.</div>
+                <div class="worked-example"><strong>📝 Worked Example</strong><p>Trace Dijkstra on a weighted graph showing distance updates and known set.</p></div>
+                <a class="walkthrough-btn" href="../walkthroughs/9.6_dijkstra.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="9.7" data-topic="9.7">
+                <h2>9.7 Biconnectivity & Articulation Points</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> A vertex whose removal disconnects the graph is an articulation point.</div>
+                <div class="worked-example"><strong>📝 Worked Example</strong><p>Find articulation points using DFS low-link values.</p></div>
+                <a class="walkthrough-btn" href="../walkthroughs/9.7_biconnectivity.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="9.8" data-topic="9.8">
+                <h2>9.8 Strongly Connected Components (Kosaraju)</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> In a directed graph, find maximal sets where each vertex can reach every other.</div>
+                <div class="worked-example"><strong>📝 Worked Example</strong><p>Apply Kosaraju's algorithm: first DFS for finish order, then DFS on transpose.</p></div>
+                <a class="walkthrough-btn" href="../walkthroughs/9.8_scc.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="9.9" data-topic="9.9">
+                <h2>9.9 Prim's MST Algorithm</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Grow a tree by adding the cheapest edge from the tree to an outside vertex.</div>
+                <div class="worked-example"><strong>📝 Worked Example</strong><p>Trace Prim on a weighted graph starting from vertex 0.</p></div>
+                <a class="walkthrough-btn" href="../walkthroughs/9.9_prim_mst.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+
+            <section class="topic" id="9.10" data-topic="9.10">
+                <h2>9.10 Kruskal's MST Algorithm (with Union-Find)</h2>
+                <div class="explanation"><strong>🧪 Layman:</strong> Sort edges by weight, add them if they don't create a cycle (using Union-Find).</div>
+                <div class="worked-example"><strong>📝 Worked Example</strong><p>Sort edges, apply Union-Find to detect cycles, build MST.</p></div>
+                <a class="walkthrough-btn" href="../walkthroughs/9.10_kruskal_mst.html">📝 Step-by-Step Walkthrough →</a>
+            </section>
+        </main>
+    </div>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        const ch9Topics = ["9.1","9.2","9.3","9.4","9.5","9.6","9.7","9.8","9.9","9.10"];
+        function updateCh9Progress() {
+            let done = 0;
+            ch9Topics.forEach(t => { if(localStorage.getItem('ch9_'+t) === 'true') done++; });
+            document.getElementById('ch9Progress').textContent = done;
+            document.getElementById('ch9Bar').style.width = (done/ch9Topics.length*100)+'%';
+        }
+        updateCh9Progress();
+        document.querySelectorAll('.topic').forEach(el => {
+            const id = el.dataset.topic;
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = localStorage.getItem('ch9_'+id) === 'true';
+            cb.addEventListener('change', function() {
+                localStorage.setItem('ch9_'+id, this.checked);
+                updateCh9Progress();
+            });
+            el.prepend(cb);
+        });
+    </script>
+</body>
+</html>

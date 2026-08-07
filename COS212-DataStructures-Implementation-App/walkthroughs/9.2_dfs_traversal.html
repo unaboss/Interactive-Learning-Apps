@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>9.2 DFS Traversal – Walkthrough</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <header class="top-bar"><div class="logo">📘 COS212</div>
+        <nav><a href="../index.html">Home</a><a href="../chapters/chapter8.html">Ch8</a><a href="../chapters/chapter9.html">Ch9</a><a href="../chapters/chapter10.html">Ch10</a></nav>
+    </header>
+    <div class="breadcrumb"><a href="../index.html">Home</a> > <a href="../chapters/chapter9.html">Ch9</a> > 9.2 DFS Traversal</div>
+    <div class="walkthrough-container">
+        <div class="simulation">
+            <h2>🔍 DFS Simulation</h2>
+            <svg id="graphCanvas" width="450" height="300"></svg><br/>
+            <button onclick="nextStep()" class="next-btn">▶ Next Step</button>
+            <button onclick="resetSteps()" class="reset-btn">🔄 Reset</button>
+        </div>
+        <div class="step-table">
+            <h2>📊 DFS Trace</h2>
+            <table id="traceTable"><thead><tr><th>Step</th><th>Current</th><th>Stack</th><th>Visited</th></tr></thead><tbody id="traceBody"></tbody></table>
+        </div>
+    </div>
+    <footer class="walkthrough-footer">
+        <label><input type="checkbox" id="completeCheck" onchange="markComplete('ch9_9.2')"/> Mark as completed</label>
+        <div class="nav-links">
+            <a href="9.1_graph_basics.html">← Previous</a>
+            <a href="9.3_bfs_traversal.html">Next (9.3) →</a>
+        </div>
+    </footer>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        const graph = {
+            0: [1,2], 1: [0,3], 2: [0,3], 3: [1,2]
+        };
+        const pos = [[180,30],[80,150],[280,150],[180,260]];
+        const stepsData = [
+            { cur: 0, stack: [0], visited: [0] },
+            { cur: 1, stack: [0,1], visited: [0,1] },
+            { cur: 3, stack: [0,1,3], visited: [0,1,3] },
+            { cur: 2, stack: [0,1,3,2], visited: [0,1,3,2] }
+        ];
+        let step = -1;
+        const svg = document.getElementById('graphCanvas');
+
+        function drawGraph(visited) {
+            const ns = 'http://www.w3.org/2000/svg';
+            svg.innerHTML = '';
+            // Edges
+            for (let u in graph) {
+                graph[u].forEach(v => {
+                    if (u < v) {
+                        const line = document.createElementNS(ns,'line');
+                        line.setAttribute('x1',pos[u][0]); line.setAttribute('y1',pos[u][1]);
+                        line.setAttribute('x2',pos[v][0]); line.setAttribute('y2',pos[v][1]);
+                        line.setAttribute('stroke','#90caf9'); line.setAttribute('stroke-width','2');
+                        svg.appendChild(line);
+                    }
+                });
+            }
+            // Vertices
+            pos.forEach((p,i) => {
+                const g = document.createElementNS(ns,'g');
+                const circle = document.createElementNS(ns,'circle');
+                circle.setAttribute('cx',p[0]); circle.setAttribute('cy',p[1]);
+                circle.setAttribute('r','22');
+                circle.setAttribute('fill', visited.includes(i) ? '#1565c0' : '#e3f2fd');
+                circle.setAttribute('stroke','#0d47a1'); circle.setAttribute('stroke-width','2');
+                g.appendChild(circle);
+                const text = document.createElementNS(ns,'text');
+                text.setAttribute('x',p[0]); text.setAttribute('y',p[1]+5);
+                text.setAttribute('text-anchor','middle');
+                text.setAttribute('fill', visited.includes(i) ? 'white' : '#333');
+                text.textContent = i;
+                g.appendChild(text);
+                svg.appendChild(g);
+            });
+        }
+
+        function updateDisplay() {
+            const tbody = document.getElementById('traceBody');
+            tbody.innerHTML = '';
+            if (step >= 0 && step < stepsData.length) {
+                for (let i=0; i<=step; i++) {
+                    const s = stepsData[i];
+                    const row = document.createElement('tr');
+                    row.innerHTML = `<td>${i+1}</td><td>${s.cur}</td><td>[${s.stack.join(', ')}]</td><td>[${s.visited.join(', ')}]</td>`;
+                    tbody.appendChild(row);
+                }
+                drawGraph(stepsData[step].visited);
+            } else {
+                drawGraph([]);
+            }
+        }
+        function nextStep() { if (step < stepsData.length-1) { step++; updateDisplay(); } }
+        function resetSteps() { step = -1; updateDisplay(); }
+        function markComplete(key) { localStorage.setItem(key, document.getElementById('completeCheck').checked); }
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('completeCheck').checked = localStorage.getItem('ch9_9.2') === 'true';
+            resetSteps();
+        });
+    </script>
+</body>
+</html>

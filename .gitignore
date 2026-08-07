@@ -1,1 +1,12 @@
 .aider*
+
+# Node dependencies (never commit)
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Local dev
+.vite/
+*.local

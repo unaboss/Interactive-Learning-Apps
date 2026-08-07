@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>9.5 Unweighted Shortest Path – Walkthrough</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <header class="top-bar"><div class="logo">📘 COS212</div>
+        <nav><a href="../index.html">Home</a><a href="../chapters/chapter8.html">Ch8</a><a href="../chapters/chapter9.html">Ch9</a><a href="../chapters/chapter10.html">Ch10</a></nav>
+    </header>
+    <div class="breadcrumb"><a href="../index.html">Home</a> > <a href="../chapters/chapter9.html">Ch9</a> > 9.5 Unweighted Shortest Path</div>
+    <div class="walkthrough-container">
+        <div class="simulation">
+            <h2>🔍 BFS Distance Table</h2>
+            <svg id="graphCanvas" width="400" height="250"></svg><br/>
+            <button onclick="nextStep()" class="next-btn">▶ Next Step</button>
+            <button onclick="resetSteps()" class="reset-btn">🔄 Reset</button>
+        </div>
+        <div class="step-table">
+            <h2>📊 Distances from source 0</h2>
+            <table id="traceTable"><thead><tr><th>Step</th><th>Vertex</th><th>Distance</th><th>Predecessor</th></tr></thead><tbody id="traceBody"></tbody></table>
+        </div>
+    </div>
+    <footer class="walkthrough-footer">
+        <label><input type="checkbox" id="completeCheck" onchange="markComplete('ch9_9.5')"/> Mark as completed</label>
+        <div class="nav-links">
+            <a href="9.4_topological_sort.html">← Previous</a>
+            <a href="9.6_dijkstra.html">Next (9.6) →</a>
+        </div>
+    </footer>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        const distSteps = [
+            { step: "init", distances: [0, Infinity, Infinity, Infinity], pred: [-1,-1,-1,-1] },
+            { step: "process 0", distances: [0, 1, 1, Infinity], pred: [-1,0,0,-1] },
+            { step: "process 1", distances: [0, 1, 1, 2], pred: [-1,0,0,1] },
+            { step: "process 2", distances: [0, 1, 1, 2], pred: [-1,0,0,1] },
+            { step: "process 3", distances: [0, 1, 1, 2], pred: [-1,0,0,1] }
+        ];
+        let step = -1;
+        const svg = document.getElementById('graphCanvas');
+        const nodes = [[80,50],[200,50],[80,200],[200,200]];
+        const edges = [[0,1],[0,2],[1,3],[2,3]];
+        function drawGraph(visited) {
+            const ns='http://www.w3.org/2000/svg'; svg.innerHTML='';
+            edges.forEach(e=>{const l=document.createElementNS(ns,'line');l.setAttribute('x1',nodes[e[0]][0]);l.setAttribute('y1',nodes[e[0]][1]);l.setAttribute('x2',nodes[e[1]][0]);l.setAttribute('y2',nodes[e[1]][1]);l.setAttribute('stroke','#1565c0');l.setAttribute('stroke-width','2');svg.appendChild(l);});
+            nodes.forEach((n,i)=>{
+                const g=document.createElementNS(ns,'g');const c=document.createElementNS(ns,'circle');
+                c.setAttribute('cx',n[0]);c.setAttribute('cy',n[1]);c.setAttribute('r','20');
+                c.setAttribute('fill',visited.includes(i)?'#c8e6c9':'#e3f2fd');c.setAttribute('stroke','#1565c0');
+                g.appendChild(c);const t=document.createElementNS(ns,'text');
+                t.setAttribute('x',n[0]);t.setAttribute('y',n[1]+5);t.setAttribute('text-anchor','middle');t.textContent=i;g.appendChild(t);svg.appendChild(g);
+            });
+        }
+        function updateDisplay() {
+            const tbody=document.getElementById('traceBody'); tbody.innerHTML='';
+            if (step>=0 && step<distSteps.length) {
+                for (let i=0; i<=step; i++) {
+                    const s=distSteps[i]; const row=document.createElement('tr');
+                    row.innerHTML=`<td>${i+1}</td><td>${s.step}</td><td>[${s.distances.join(',')}]</td><td>[${s.pred.join(',')}]</td>`;
+                    tbody.appendChild(row);
+                }
+                const visited = distSteps[step].distances.filter(d=>d!==Infinity).map((_,i)=>i).slice(0,step+1);
+                drawGraph(visited);
+            }
+        }
+        function nextStep(){if(step<distSteps.length-1){step++;updateDisplay();}}
+        function resetSteps(){step=-1;updateDisplay();}
+        function markComplete(key){localStorage.setItem(key,document.getElementById('completeCheck').checked);}
+        document.addEventListener('DOMContentLoaded',()=>{
+            document.getElementById('completeCheck').checked=localStorage.getItem('ch9_9.5')==='true';
+            resetSteps();
+        });
+    </script>
+</body>
+</html>

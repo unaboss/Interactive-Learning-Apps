@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STK110 Excel Guides</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #1a1a2e; }
+    h1 { text-align: center; color: #1a1a2e; padding: 25px 0 5px; }
+    h1 span { color: #d4af37; }
+    .subtitle { text-align: center; color: #555; margin-bottom: 20px; }
+    .nav-container { background: #1a1a2e; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .nav { max-width: 1000px; margin: 0 auto; padding: 10px 15px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .nav a { color: white; text-decoration: none; padding: 6px 14px; border-radius: 20px; font-size: 0.85em; background: #3a3a5e; transition: 0.2s; }
+    .nav a:hover { background: #d4af37; color: #1a1a2e; }
+    .container { max-width: 900px; margin: 0 auto; padding: 15px; }
+    .section-card { background: white; border-radius: 12px; padding: 25px; margin: 20px 0; box-shadow: 0 3px 10px rgba(0,0,0,0.08); border-top: 5px solid #1a1a2e; }
+    .section-card h2 { color: #1a1a2e; font-size: 1.4em; margin-bottom: 15px; }
+    .formula-box { background: #eef3fc; border-left: 5px solid #d4af37; padding: 12px 18px; margin: 10px 0; border-radius: 0 8px 8px 8px; line-height: 2; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    th { background: #1a1a2e; color: #d4af37; padding: 8px 12px; text-align: left; }
+    td { padding: 8px 12px; border-bottom: 1px solid #ddd; font-family: 'Courier New', monospace; }
+    tr:nth-child(even) { background: #f7f8fc; }
+    .func-name { color: #1a1a2e; font-weight: bold; }
+    .desc { color: #555; font-family: 'Segoe UI', sans-serif; }
+    .back-link { display: block; text-align: center; margin: 20px 0; }
+    .back-link a { background: #1a1a2e; color: white; padding: 10px 25px; border-radius: 8px; text-decoration: none; }
+    .back-link a:hover { background: #d4af37; color: #1a1a2e; }
+    footer { text-align: center; padding: 20px; color: #777; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+
+<h1>📗 STK110 <span>Excel Guides</span></h1>
+<p class="subtitle">Part A (Quarter 1) & Part B (Quarter 2)</p>
+
+<div class="nav-container">
+  <div class="nav">
+    <a href="index.html">🏠 Formula Families</a>
+    <a href="math-notes.html">📐 Math Notes</a>
+    <a href="stats-notes.html">📊 Stats Notes</a>
+    <a href="past-papers.html">📝 Past Papers</a>
+    <a href="#part-a">Part A — Matrix & LP</a>
+    <a href="#part-b">Part B — Stats & Distributions</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ========== PART A ========== -->
+<div id="part-a" class="section-card">
+  <h2>Excel Guide — Part A (Quarter 1)</h2>
+  <p>Covers basic Excel skills, matrix operations, and linear programming using Solver.</p>
+
+  <div class="formula-box">
+    <strong>Matrix Functions (Ctrl+Shift+Enter for arrays):</strong>
+  </div>
+
+  <table>
+    <tr><th>Function</th><th>What it does</th></tr>
+    <tr><td class="func-name">=MDETERM(array)</td><td class="desc">Returns the determinant of a square matrix</td></tr>
+    <tr><td class="func-name">=MINVERSE(array)</td><td class="desc">Returns the inverse of a square matrix</td></tr>
+    <tr><td class="func-name">=MMULT(array1, array2)</td><td class="desc">Multiplies two matrices</td></tr>
+    <tr><td class="func-name">=TRANSPOSE(array)</td><td class="desc">Transposes a matrix (rows ↔ columns)</td></tr>
+  </table>
+
+  <div class="formula-box">
+    <strong>Linear Programming with Solver:</strong>
+  </div>
+  <table>
+    <tr><th>Step</th><th>Action</th></tr>
+    <tr><td>1</td><td>Set up decision variables, objective function formula, and constraint formulas</td></tr>
+    <tr><td>2</td><td>Data → Solver → Set Objective (to Max or Min)</td></tr>
+    <tr><td>3</td><td>Add Constraints (including non-negativity)</td></tr>
+    <tr><td>4</td><td>Select Simplex LP solving method → Solve</td></tr>
+  </table>
+</div>
+
+<!-- ========== PART B ========== -->
+<div id="part-b" class="section-card">
+  <h2>Excel Guide — Part B (Quarter 2)</h2>
+  <p>Covers descriptive statistics, tables, charts, grouped data, counting rules, and probability distributions.</p>
+
+  <div class="formula-box">
+    <strong>Descriptive Statistics:</strong>
+  </div>
+  <table>
+    <tr><th>Function</th><th>What it does</th></tr>
+    <tr><td class="func-name">=AVERAGE(range)</td><td class="desc">Mean of data</td></tr>
+    <tr><td class="func-name">=MEDIAN(range)</td><td class="desc">Median</td></tr>
+    <tr><td class="func-name">=MODE.SNGL(range)</td><td class="desc">Mode</td></tr>
+    <tr><td class="func-name">=STDEV.S(range)</td><td class="desc">Sample standard deviation</td></tr>
+    <tr><td class="func-name">=VAR.S(range)</td><td class="desc">Sample variance</td></tr>
+    <tr><td class="func-name">=QUARTILE.INC(range, k)</td><td class="desc">$k$-th quartile ($k=0,1,2,3,4$)</td></tr>
+    <tr><td class="func-name">=PERCENTILE.INC(range, k)</td><td class="desc">$k$-th percentile ($0 \le k \le 1$)</td></tr>
+    <tr><td class="func-name">=CORREL(range1, range2)</td><td class="desc">Pearson correlation coefficient $r$</td></tr>
+    <tr><td class="func-name">=COVARIANCE.S(range1, range2)</td><td class="desc">Sample covariance</td></tr>
+  </table>
+
+  <div class="formula-box">
+    <strong>Probability Distributions:</strong>
+  </div>
+  <table>
+    <tr><th>Function</th><th>What it does</th></tr>
+    <tr><td class="func-name">=BINOM.DIST(k, n, p, TRUE)</td><td class="desc">Cumulative $P(X \le k)$ for binomial</td></tr>
+    <tr><td class="func-name">=BINOM.DIST(k, n, p, FALSE)</td><td class="desc">Exact $P(X = k)$ for binomial</td></tr>
+    <tr><td class="func-name">=NORM.DIST(x, $\mu$, $\sigma$, TRUE)</td><td class="desc">Cumulative $P(X \le x)$ for normal</td></tr>
+    <tr><td class="func-name">=NORM.INV(p, $\mu$, $\sigma$)</td><td class="desc">Returns $x$ such that $P(X \le x) = p$</td></tr>
+    <tr><td class="func-name">=NORM.S.DIST(z, TRUE)</td><td class="desc">Cumulative $P(Z \le z)$ for standard normal</td></tr>
+    <tr><td class="func-name">=NORM.S.INV(p)</td><td class="desc">Returns $z$ such that $P(Z \le z) = p$</td></tr>
+  </table>
+</div>
+
+<div class="back-link">
+  <a href="index.html">← Back to Formula Families</a>
+</div>
+
+<footer>
+  <p>STK110 Excel Guides &bull; University of Pretoria</p>
+</footer>
+
+</div>
+</body>
+</html>

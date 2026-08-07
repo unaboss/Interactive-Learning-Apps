@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8.8 Cycle Detection – Walkthrough</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <header class="top-bar"><div class="logo">📘 COS212</div>
+        <nav><a href="../index.html">Home</a><a href="../chapters/chapter8.html">Ch8</a><a href="../chapters/chapter9.html">Ch9</a><a href="../chapters/chapter10.html">Ch10</a></nav>
+    </header>
+    <div class="breadcrumb"><a href="../index.html">Home</a> > <a href="../chapters/chapter8.html">Ch8</a> > 8.8 Cycle Detection</div>
+    <div class="walkthrough-container">
+        <div class="simulation">
+            <h2>🔍 Simulation</h2>
+            <svg id="graphCanvas" width="400" height="200"></svg><br/>
+            <button onclick="nextStep()" class="next-btn">▶ Next Step</button>
+            <button onclick="resetSteps()" class="reset-btn">🔄 Reset</button>
+        </div>
+        <div class="step-table">
+            <h2>📊 Cycle Detection Steps</h2>
+            <table id="traceTable"><thead><tr><th>Step</th><th>Edge (u,v)</th><th>find(u)</th><th>find(v)</th><th>Cycle?</th></tr></thead><tbody id="traceBody"></tbody></table>
+        </div>
+    </div>
+    <footer class="walkthrough-footer">
+        <label><input type="checkbox" id="completeCheck" onchange="markComplete('ch8_8.8')"/> Mark as completed</label>
+        <div class="nav-links">
+            <a href="8.7_perform_union.html">← Previous</a>
+            <a href="../chapters/chapter9.html">Next Chapter →</a>
+        </div>
+    </footer>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        const steps = [
+            { edge: "(0,1)", findU: 0, findV: 1, cycle: "No" },
+            { edge: "(2,3)", findU: 2, findV: 3, cycle: "No" },
+            { edge: "(0,2)", findU: 0, findV: 0, cycle: "No" },
+            { edge: "(1,2)", findU: 0, findV: 0, cycle: "Yes" }
+        ];
+        let step = -1;
+        const svg = document.getElementById('graphCanvas');
+        function drawGraph() {
+            const ns = 'http://www.w3.org/2000/svg';
+            svg.innerHTML = '';
+            const nodes = [[50,100],[150,50],[250,100],[150,150]];
+            const edges = [[0,1],[2,3],[0,2]];
+            edges.forEach(e => {
+                const line = document.createElementNS(ns,'line');
+                line.setAttribute('x1', nodes[e[0]][0]); line.setAttribute('y1', nodes[e[0]][1]);
+                line.setAttribute('x2', nodes[e[1]][0]); line.setAttribute('y2', nodes[e[1]][1]);
+                line.setAttribute('stroke','#1565c0'); line.setAttribute('stroke-width','2');
+                svg.appendChild(line);
+            });
+            nodes.forEach((n,i) => {
+                const g = document.createElementNS(ns,'g');
+                const circle = document.createElementNS(ns,'circle');
+                circle.setAttribute('cx', n[0]); circle.setAttribute('cy', n[1]);
+                circle.setAttribute('r','18'); circle.setAttribute('fill','#e3f2fd');
+                circle.setAttribute('stroke','#1565c0'); circle.setAttribute('stroke-width','2');
+                g.appendChild(circle);
+                const text = document.createElementNS(ns,'text');
+                text.setAttribute('x', n[0]); text.setAttribute('y', n[1]+5);
+                text.setAttribute('text-anchor','middle'); text.textContent = i;
+                g.appendChild(text);
+                svg.appendChild(g);
+            });
+        }
+        function updateDisplay() {
+            const tbody = document.getElementById('traceBody');
+            tbody.innerHTML = '';
+            if (step >= 0 && step < steps.length) {
+                for (let i=0; i<=step; i++) {
+                    const s = steps[i];
+                    const row = document.createElement('tr');
+                    row.innerHTML = `<td>${i+1}</td><td>${s.edge}</td><td>${s.findU}</td><td>${s.findV}</td><td style="color:${s.cycle==='Yes'?'#d32f2f':'#2e7d32'};font-weight:600">${s.cycle}</td>`;
+                    tbody.appendChild(row);
+                }
+            }
+            drawGraph();
+        }
+        function nextStep() { if (step < steps.length-1) { step++; updateDisplay(); } }
+        function resetSteps() { step = -1; updateDisplay(); }
+        function markComplete(key) { localStorage.setItem(key, document.getElementById('completeCheck').checked); }
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('completeCheck').checked = localStorage.getItem('ch8_8.8') === 'true';
+            resetSteps();
+        });
+    </script>
+</body>
+</html>
