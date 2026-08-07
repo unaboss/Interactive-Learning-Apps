@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Learning Apps — Live Demos</title>
+    <style>
+        :root {
+            --bg: #0f0f1a;
+            --card: #1a1a2e;
+            --accent: #d4af37;
+            --text: #e8e8f0;
+            --muted: #9a9ab0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 48px 24px;
+        }
+        .wrap { max-width: 960px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 40px; }
+        h1 { font-size: 2.2em; color: var(--accent); letter-spacing: 0.5px; }
+        .subtitle { color: var(--muted); margin-top: 10px; font-size: 1.05em; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 14px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .card .name { font-size: 1.15em; font-weight: 600; color: var(--accent); }
+        .card .desc { color: var(--muted); font-size: 0.9em; line-height: 1.45; flex: 1; }
+        .card .tag {
+            display: inline-block;
+            font-size: 0.75em;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--accent);
+            width: fit-content;
+        }
+        footer { text-align: center; margin-top: 48px; color: var(--muted); font-size: 0.85em; }
+        footer a { color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <h1>Interactive Learning Apps</h1>
+            <p class="subtitle">
+                Live demos — interactive study tools built while self-learning University of Pretoria
+                courses. My first vibe-coded project. Built with plain JavaScript and React + Vite.
+            </p>
+        </header>
+
+        <div class="grid">
+            <a class="card" href="COS212-DataStructures-Implementation-App/index.html">
+                <span class="name">COS212 — Data Structures</span>
+                <span class="tag">University of Pretoria · Computer Science</span>
+                <span class="desc">
+                    Step-by-step walkthroughs of disjoint sets &amp; union-find, graphs (BFS/DFS, MSTs),
+                    and algorithm design (Huffman, dynamic programming, skip lists) with exam-style traces.
+                </span>
+            </a>
+
+            <a class="card" href="STK110-Interactive/index.html">
+                <span class="name">STK110 — Formula Families</span>
+                <span class="tag">University of Pretoria · Statistics</span>
+                <span class="desc">
+                    Two quarters of statistics studied by formula family — mathematical techniques and
+                    statistical techniques question banks with study notes.
+                </span>
+            </a>
+
+            <a class="card" href="WTW115-Explorer/index.html">
+                <span class="name">WTW115 — Discrete Structures Explorer</span>
+                <span class="tag">University of Pretoria · Mathematics</span>
+                <span class="desc">
+                    Interactive logic explorer for discrete structures — propositional and predicate logic.
+                </span>
+            </a>
+
+            <a class="card" href="WTW 134 quiz app/index.html">
+                <span class="name">WTW134 — Calculus Quiz</span>
+                <span class="tag">University of Pretoria · Mathematics</span>
+                <span class="desc">
+                    Interactive quiz app for first-year calculus.
+                </span>
+            </a>
+
+            <a class="card" href="WTW152-Interactive/index.html">
+                <span class="name">WTW152 — Interactive Notes</span>
+                <span class="tag">University of Pretoria · Mathematics</span>
+                <span class="desc">
+                    Interactive mathematics notes for WTW152.
+                </span>
+            </a>
+
+            <a class="card" href="Conditional-Statement-Translator/index.html">
+                <span class="name">Conditional Statement Translator</span>
+                <span class="tag">Programming · JavaScript · React</span>
+                <span class="desc">
+                    Understand and translate programming conditional statements interactively.
+                </span>
+            </a>
+        </div>
+
+        <footer>
+            Built by <a href="https://github.com/unaboss">Unarine Masiavhula</a> while learning.
+            See the <a href="https://github.com/unaboss/Interactive-Learning-Apps">source repo</a>.
+        </footer>
+    </div>
+</body>
+</html>
